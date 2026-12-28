@@ -11,7 +11,7 @@ const NotiAccount = () => {
             <section className={clsx(style.notiAccount)}>
                 <section className={clsx(style.notiAccount__no)}>
                     <img src={images.account.noNoti} alt="img" />
-                    <p>Bạn chưa có thông báo mới</p>
+                    <p>You have no new notifications</p>
                 </section>
             </section>
         </main>
