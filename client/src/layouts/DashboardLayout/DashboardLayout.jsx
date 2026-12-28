@@ -29,11 +29,11 @@ import toastNotification from "handler/toast.handler";
 
 // Variables global
 const data = [
-    { 'icon': MdSpaceDashboard, des: 'Tổng quan', path: "/dashboard", title: 'dashboard' },
-    { 'icon': BsFillCartFill, des: 'Sản phẩm', path: "/dashboard/product", title: 'product' },
-    { 'icon': BiCategoryAlt, des: 'Danh mục', path: "/dashboard/category", title: 'category' },
-    { 'icon': FaUserFriends, des: 'Khách hàng', path: "/dashboard/customers", title: 'customers' },
-    { 'icon': IoIosTime, des: 'Đặt hàng', path: "/dashboard/orders", title: 'orders' },
+    { 'icon': MdSpaceDashboard, des: 'Overview', path: "/dashboard", title: 'dashboard' },
+    { 'icon': BsFillCartFill, des: 'Products', path: "/dashboard/product", title: 'product' },
+    { 'icon': BiCategoryAlt, des: 'Categories', path: "/dashboard/category", title: 'category' },
+    { 'icon': FaUserFriends, des: 'Customers', path: "/dashboard/customers", title: 'customers' },
+    { 'icon': IoIosTime, des: 'Orders', path: "/dashboard/orders", title: 'orders' },
 ];
 
 const DashBoardLayout = () => {
@@ -41,14 +41,14 @@ const DashBoardLayout = () => {
     const [admin, setAdmin] = useState(JSON.parse(localStorage.getItem("admin")));
     const handleLogout = () => {
         localStorage.removeItem("admin");
-        toastNotification('success', 'Đăng xuất thành công !', 1000);
+        toastNotification('success', 'Signed out successfully!', 1000);
     }
     const checkAdmin = () => {
         if (admin !== null && admin === true) {
-            toastNotification('success', 'Đăng nhập thành công !', 1000);
+            toastNotification('success', 'Signed in successfully!', 1000);
         }
         else {
-            toastNotification('error', 'Đăng nhập thất bại!', 1000);
+            toastNotification('error', 'Sign-in failed!', 1000);
         }
     }
     useEffect(() => {
@@ -65,7 +65,7 @@ const DashBoardLayout = () => {
                                     <aside className={clsx(style.aside)}>
                                         <section className={clsx(style.aside__head)}>
                                             <img src={images.dashboard.aside.dashBoard} alt="alt" />
-                                            <span>Quản trị</span>
+                                            <span>Administration</span>
                                         </section>
                                         <section className={clsx(style.aside__body)}>
                                             <ul className={clsx(style.navList)}>
@@ -98,7 +98,7 @@ const DashBoardLayout = () => {
                                         <section className={clsx(style.aside__logout)}>
                                             <Link to="/" onClick={handleLogout}>
                                                 <BiLogOutCircle className={clsx(style.icon)} />
-                                                <span>Đăng xuất</span>
+                                                <span>Sign out</span>
                                             </Link>
                                         </section>
                                     </aside>
@@ -138,9 +138,9 @@ const DashBoardLayout = () => {
                                 <img src={images.dashboard.admin.admin} alt="" />
                             </section>
                             <section className={clsx(style.checkAdmin__body)}>
-                                <h1>Bạn chưa có quyền truy cập vào tài khoản quản trị</h1>
+                                <h1>You do not have permission to access the admin dashboard</h1>
                                 <Link to="/signin">
-                                    <button>Đăng nhập</button>
+                                    <button>Sign in</button>
                                 </Link>
                             </section>
                         </section>
