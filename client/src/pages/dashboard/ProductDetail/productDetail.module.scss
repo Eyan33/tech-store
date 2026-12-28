@@ -98,3 +98,17 @@
     }
 
 }
+
+/* Responsive product detail */
+.main { height: auto; min-height: 0; overflow: visible; }
+@media (max-width: 991px) {
+  .main .productDetail { margin: 28px 12px; }
+  .main .productDetail__head { margin-bottom: 22px; }
+  .main .productDetail__head img { max-width: 420px; }
+}
+@media (max-width: 600px) {
+  .main .productDetail { margin: 16px 0; }
+  .main .productDetail__head img { max-width: 100%; }
+  .main .productDetail__body ul { padding-left: 18px; }
+  .main .productDetail__body ul li { overflow-wrap: anywhere; }
+}

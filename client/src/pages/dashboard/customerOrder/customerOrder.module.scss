@@ -169,3 +169,20 @@
         }
     }
 }
+
+/* Responsive customer order history */
+.main { height: auto; min-height: 0; overflow: visible; }
+@media (max-width: 991px) {
+  .main .customerOrder { padding: 14px 0; }
+  .main .customerOrder__head { flex-wrap: wrap; gap: 12px; }
+  .main .customerOrder__head h1 { margin-left: 0; }
+}
+@media (max-width: 600px) {
+  .main .customerOrder { padding: 10px 0; }
+  .main .customerOrder__head { align-items: stretch; flex-direction: column; }
+  .main .customerOrder__head h1 { width: 100%; margin: 0; font-size: 1.9em; }
+  .main .customerOrder__head a { margin-left: 0; }
+  .main .customerOrder__body .inforOrder__body { overflow-wrap: anywhere; }
+  .main .customerOrder__body .inforOrder__body a { margin-left: 0; }
+  .main .customerOrder__empty img { width: min(400px, 90%); height: auto; }
+}

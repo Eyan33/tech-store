@@ -133,3 +133,21 @@
 .ant-modal-close-x {
     color: red; 
 }
+
+/* Responsive category management */
+.dbCategoryWrapper { height: auto; min-height: 0; overflow: visible; }
+@media (max-width: 991px) {
+  .dbCategoryWrapper .dbCategory { padding: 14px 0; }
+  .dbCategoryWrapper .dbCategory__upload { padding: 16px; }
+  .dbCategoryWrapper .dbCategory__list { width: 100%; overflow-x: auto; }
+  .dbCategoryWrapper .dbCategory__list table { min-width: 560px; }
+}
+@media (max-width: 600px) {
+  .dbCategoryWrapper .dbCategory { padding: 10px 0; }
+  .dbCategoryWrapper .dbCategory__upload { padding: 13px; }
+  .dbCategoryWrapper .dbCategory__list { -webkit-overflow-scrolling: touch; }
+  .dbCategoryWrapper .dbCategory__list table { min-width: 520px; }
+  .dbCategoryWrapper .dbCategory__list table th,
+  .dbCategoryWrapper .dbCategory__list table td { padding: 11px 8px; }
+  .dbCategoryWrapper .dbCategory__categoryEmpty img { max-width: 85%; height: auto; }
+}

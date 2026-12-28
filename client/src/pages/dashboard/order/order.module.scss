@@ -122,3 +122,19 @@
     }
 
 }
+
+/* Responsive order filters and order table */
+.main { height: auto; min-height: 0; overflow: visible; }
+@media (max-width: 991px) {
+  .main .order__head { margin: 14px 0; padding: 16px; }
+  .main .order__body { margin: 0 0 16px; overflow-x: auto; }
+  .main .order__body table { min-width: 680px; }
+}
+@media (max-width: 600px) {
+  .main .order__head { margin: 10px 0; padding: 13px; }
+  .main .order__body { -webkit-overflow-scrolling: touch; }
+  .main .order__body table { min-width: 640px; }
+  .main .order__body table th,
+  .main .order__body table td { padding: 10px 8px; }
+  .main .order__body .emptyOrder img { max-width: 85%; height: auto; }
+}

@@ -174,3 +174,21 @@
         display: block;
     }
 }
+
+/* Responsive product management */
+.dbProductWrapper { height: auto; min-height: 0; overflow: visible; }
+@media (max-width: 991px) {
+  .dbProductWrapper .dbProduct { padding: 14px 0; }
+  .dbProductWrapper .dbProduct__upload { padding: 16px; }
+  .dbProductWrapper .dbProduct__list { width: 100%; overflow-x: auto; }
+  .dbProductWrapper .dbProduct__list table { min-width: 680px; }
+}
+@media (max-width: 600px) {
+  .dbProductWrapper .dbProduct { padding: 10px 0; }
+  .dbProductWrapper .dbProduct__upload { padding: 13px; }
+  .dbProductWrapper .dbProduct__list { margin-top: 14px; -webkit-overflow-scrolling: touch; }
+  .dbProductWrapper .dbProduct__list table { min-width: 620px; }
+  .dbProductWrapper .dbProduct__list table thead tr th,
+  .dbProductWrapper .dbProduct__list table tbody tr td { padding: 11px 8px; }
+  .dbProductWrapper .dbProduct__list__productEmpty img { max-width: 85%; height: auto; }
+}
