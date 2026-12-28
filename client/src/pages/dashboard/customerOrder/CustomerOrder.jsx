@@ -20,7 +20,7 @@ import { Col, Row } from 'antd';
 import {AiOutlineRollback} from 'react-icons/ai';
 
 const CustomersOrder = () => {
-    const status = ['pending-Đang xử lý', 'processing-Đang giao', 'delivered-Đã giao', 'cancel-Hủy đơn hàng'];
+    const status = ['pending-Pending', 'processing-In transit', 'delivered-Delivered', 'cancel-Cancelled'];
     const idUser = useParams();
     const [orders, setOrders] = useState([]);
     const handlePercent = (price, discount) => {
@@ -62,11 +62,11 @@ const CustomersOrder = () => {
                         (
                             <>
                                 <section className={clsx(style.customerOrder__head)}>
-                                    <h1>Quản lý đơn hàng</h1>
+                                    <h1>Order Management</h1>
                                     <Link to="/dashboard/customers">
                                         <button>
                                             <AiOutlineRollback className={clsx(style.icon)} />
-                                            <span>Trở về</span>
+                                            <span>Back</span>
                                         </button>
                                     </Link>
                                 </section>
@@ -81,7 +81,7 @@ const CustomersOrder = () => {
                                                     >
                                                         <Col xl={24}>
                                                             <section className={clsx(style.inforOrder__head)}>
-                                                                <h1>{`Ngày mua: ${handleString(item.cart.createdAt)}`}</h1>
+                                                                <h1>{`Purchase Date: ${handleString(item.cart.createdAt)}`}</h1>
                                                             </section>
                                                         </Col>
                                                         {
@@ -90,12 +90,12 @@ const CustomersOrder = () => {
                                                                     <Col xl={12} key={index}>
                                                                         <section className={clsx(style.inforOrder__body)}>
                                                                             <img src={`data:image/png;base64,${item2.idRef.img}`} alt="" />
-                                                                            <p>{`Tên sản phẩm: ${item2.idRef.name}`}</p>
-                                                                            <p className={clsx(style.price)}>{`Giá sản phẩm: ${handlePercent(Number(item2.idRef.price), Number(item2.idRef.discount)).toLocaleString()} đ`}</p>
-                                                                            <p>{`Số lượng: ${item2.quantity}`}</p>
+                                                                            <p>{`Product: ${item2.idRef.name}`}</p>
+                                                                            <p className={clsx(style.price)}>{`Price: ${handlePercent(Number(item2.idRef.price), Number(item2.idRef.discount)).toLocaleString()} đ`}</p>
+                                                                            <p>{`Quantity: ${item2.quantity}`}</p>
                                                                             <p className={clsx(style.finish)}>{convertStatus(item.status)}</p>
                                                                             <Link to={`/product/detail/${item2.idRef._id}`} target='_blank'>
-                                                                                Xem chi tiết
+                                                                                View Details
                                                                             </Link>
                                                                         </section>
                                                                     </Col>
@@ -116,11 +116,11 @@ const CustomersOrder = () => {
                         (
                             <section className={clsx(style.customerOrder__empty)}>
                                 <img src={images.account.emptyOrder} alt="emptyProduct" />
-                                <p>Khách hàng chưa mua sản phẩm nào !</p>
+                                <p>This customer has not purchased any products yet!</p>
                                 <Link to="/dashboard/customers">
                                     <button>
                                         <AiOutlineRollback className={clsx(style.icon)} />
-                                        <span>Trở lại</span>
+                                        <span>Back</span>
                                     </button>
                                 </Link>
                             </section>
