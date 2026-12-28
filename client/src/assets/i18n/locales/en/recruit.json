@@ -1,11 +1,11 @@
 {
     "recruit": {
-        "title": "Huu Nhan recruited",
-        "introduce": "Huu Nhan technology store is an emotional startup story from a senior student at Can Tho University. With an extremely strong and sudden desire, the student that year had a dream for himself, a dream about technology. That boy has continuously strived to fulfill that dream and today Huu Nhan Technology store was born and has fulfilled his dream and mission.",
+        "title": "Careers at Huu Nhan",
+        "introduce": "Huu Nhan Technology Store began as a dream of a university student passionate about technology. Through persistence and hard work, that dream grew into a technology store built around serving customers and making technology more accessible.",
         "benefits": {
             "environment": {
                 "title": "Professional environment",
-                "content": "Coming to us, you will be trained to become the most professional"
+                "content": "We provide training and opportunities to develop your professional skills."
             },
             "social": {
                 "title": "High social benefits",
@@ -13,23 +13,23 @@
             },
             "develop": {
                 "title": "Career advancement",
-                "content": "Your career will develop and it will be fair that that is your ability"
+                "content": "We support career growth and recognise performance and ability."
             },
             "creative": {
                 "title": "Creative freedom",
-                "content": "We always allow you to contribute your personal opinions and views"
+                "content": "We encourage you to share ideas and contribute to our work."
             }
         },
         "candidates": {
             "protect": {
-                "title": "Guard",
+                "title": "Security Officer",
                 "age": "Age: from 18 to 40",
                 "gender": "Gender: Male",
                 "request": "Fun, honest",
                 "time": "Fixed working time"
             },
             "manager": {
-                "title": "Manage",
+                "title": "Manager",
                 "age": "Age: from 30 to 40",
                 "gender": "Gender: Female",
                 "request": "Decision",
@@ -39,7 +39,7 @@
                 "title": "Shipper",
                 "age": "Age: from 18 to 24",
                 "gender": "Gender: Male",
-                "request": "Agile, fluent in sugar",
+                "request": "Agile and familiar with local routes",
                 "time": "Fixed working time"
             },
             "marketing": {
@@ -57,7 +57,7 @@
                 "time": "Fixed working time"
             },
             "advise": {
-                "title": "Counselor",
+                "title": "Customer Advisor",
                 "age": "Age: from 18 to 29 ",
                 "gender": "Gender: Female ",
                 "request": "Fun, exciting ",
@@ -68,7 +68,7 @@
     "recruit_detail": {
         "introduce": {
             "title": "Be a part of Huu Nhan ",
-            "content": "A better environment for you to develop.Coming to us you will come to a professional working environment.More specifically, we continue to write the ambitions and missions ahead and are still unloading"
+            "content": "Join a friendly, professional workplace where you can grow and help us build our future."
         }
     }
 }
