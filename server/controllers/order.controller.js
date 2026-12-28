@@ -1,155 +1,135 @@
-import Order from "../models/order.model.js"
+import Order from "../models/order.model.js";
 import nodemailer from "nodemailer";
 import "dotenv/config";
 
 const transporter = nodemailer.createTransport({
-    host: 'smtp.gmail.com',
-    port: 465,
-    secure: true,
-    service: 'gmail',
-    auth: {
-        user: process.env.EMAIL,
-        pass: process.env.PASS_EMAIL_ENCODE,
-    },
+  host: "smtp.gmail.com",
+  port: 465,
+  secure: true,
+  service: "gmail",
+  auth: {
+    user: process.env.EMAIL,
+    pass: process.env.PASS_EMAIL_ENCODE,
+  },
 });
 
+const escapeHtml = (value) =>
+  String(value ?? "").replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  })[character]);
+
 const convertMoney = (money) => {
-    return `${Number(money).toLocaleString()} đồng`;
-}
-const contentEmailConfirm = (infomation) => {
-    const contentEmail = `
-    <div style="color: #049c62;">Chúng tôi đang xử lý đơn hàng của bạn, vui lòng kiểm tra lại thông tin đơn hàng</div>
-    <br>
-    <div>
-        <span style="color: #049c62">Họ tên: </span>
-        <span style="font-weight: bold;">${infomation.name}</span>
-    </div>
-    <br>
-    <div>
-        <span style="color: #049c62">Số điện thoại: </span>
-        <span style="font-weight: bold;">${infomation.numberPhone}</span>
-    </div>
-    <br>
-    <div>
-        <span style="color: #049c62">Địa chỉ: </span>
-        <span style="font-weight: bold;">${infomation.address}</span>
-    </div>
-    <br>
-    <div>
-        <span style="color: #049c62">Tổng số tiền cần thanh toán: </span>
-        <span style="font-weight: bold;">${convertMoney(infomation.total)}</span>
-    </div>
-    <br>
-    <div>
-        <div style="color: #049c62">Nếu có sai sót gì vui lòng liên hệ với chúng tôi qua các thông tin sau đây</div>
-        <br>
-        <div>
-            <span style="color: #049c62">Số điện thoại: </span>
-            <span style="font-weight: bold;">0342040063</span>
-        </div>
-        <br>
-        <a style="text-decoration: none; color: white; font-weight: bold; padding: 10px; background-color: #049c62; border-radius: 5px;"
-            href="https://www.facebook.com/nguyenhuunhan.softwareengineer">Facebook</a>
-        <a style="text-decoration: none; color: white; font-weight: bold; padding: 10px; background-color: #049c62; border-radius: 5px; margin-left: 10px;"
-            href="https://www.facebook.com/nguyenhuunhan.softwareengineer">Website</a>
-    </div>
-    <br>
-    <div>
-        <span style="color: #049c62; font-weight: bold;">Chúng tôi xin chân thành cảm ơn bạn đã tin tưởng và ủng hộ cửa hàng chúc bạn một ngày thật hạnh phúc</span>
-    </div>
-    <br>
-    <div>
-        <span style="color: #049c62; font-weight: bold;">Technology Store Hữu Nhân kính chào !</span>
-    </div>
-    `;
-    return contentEmail;
-}
+  const amount = Number(money);
+  return Number.isFinite(amount)
+    ? `KSh ${amount.toLocaleString("en-KE")}`
+    : "Amount unavailable";
+};
+
+const contentEmailConfirm = (information) => `
+  <div style="font-family:Arial,sans-serif;color:#202938;line-height:1.6">
+    <h2 style="color:#176b50">Your Tech Store order has been received</h2>
+    <p>We are processing your order. Here is a summary of the details submitted:</p>
+    <p><strong>Name:</strong> ${escapeHtml(information.name)}</p>
+    <p><strong>Phone:</strong> ${escapeHtml(information.numberPhone)}</p>
+    <p><strong>Delivery address:</strong> ${escapeHtml(information.address)}</p>
+    <p><strong>Order total:</strong> ${convertMoney(information.total)}</p>
+    <p>Thank you for shopping with Tech Store.</p>
+  </div>
+`;
+
 export const create = async (req, res) => {
-    console.log(req.body);
-    const  email  = req.body.cart.user.email;
-    console.log(`Email: ${email}`);
-    const mailOptions = {
-        from: process.env.EMAIL,
-        to: email,
-        subject: "[Technology Store] Thông tin đơn hàng",
-        html: contentEmailConfirm(req.body),
-    }
-    try {
-        const createOrder = await Order.create(req.body).then(order => {
-            res.send(order);
+  try {
+    const order = await Order.create(req.body);
+    const email = req.body?.cart?.user?.email;
+
+    // Email delivery is best-effort: a mail provider outage must not make a saved order fail.
+    if (email && process.env.EMAIL && process.env.PASS_EMAIL_ENCODE) {
+      try {
+        await transporter.sendMail({
+          from: process.env.EMAIL,
+          to: email,
+          subject: "[Tech Store] Order confirmation",
+          html: contentEmailConfirm(order),
         });
-        const sendMail = await transporter.sendMail(mailOptions);
+      } catch (mailError) {
+        console.error("Order saved, but confirmation email could not be sent:", mailError.message);
+      }
+    } else {
+      console.warn("Order saved without an email notification: email details are not configured or no customer email was supplied.");
     }
-    catch (err) {
-        res.status(500).json({ msg: "Internal server error!!!" });
+
+    return res.status(201).json(order);
+  } catch (err) {
+    console.error("Could not create order:", err);
+    if (!res.headersSent) {
+      return res.status(500).json({ msg: "Unable to create order" });
     }
-}
+  }
+};
 
 export const getAll = async (req, res) => {
-    console.log(req.body);
-    try {
-        await Order.find({}).then(order => {
-            setTimeout(() => {
-                res.send({ order });
-            }, 300)
-        });
-    }
-    catch (err) {
-        res.status(500).json({ msg: "Internal server error!!!" });
-    }
-}
+  try {
+    const order = await Order.find({});
+    return res.send({ order });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ msg: "Internal server error" });
+  }
+};
+
 export const searchCart = async (req, res) => {
-    const idUder = req.query.idUser;
-    try {
-        await Order.find({ idUser: idUder }, { cart: 1, status: 1 }).then(order => {
-            res.send({ order });
-        });
-    }
-    catch (err) {
-        res.status(500).json({ msg: "Internal server error!!!" });
-    }
-}
+  try {
+    const order = await Order.find({ idUser: req.query.idUser }, { cart: 1, status: 1 });
+    return res.send({ order });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ msg: "Internal server error" });
+  }
+};
 
 export const filtersStatus = async (req, res) => {
-    const status = req.query.status;
-    console.log(status);
-    try {
-        await Order.find({ status: status }).then(order => {
-            res.send({ order });
-        });
-    }
-    catch (err) {
-        res.status(500).json({ msg: "Internal server error!!!" });
-    }
-}
+  try {
+    const order = await Order.find({ status: req.query.status });
+    return res.send({ order });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ msg: "Internal server error" });
+  }
+};
 
 export const updateOne = async (req, res) => {
-    try {
-        await Order.findByIdAndUpdate(req.params.id, req.body).then(order => {
-            res.send("updated");
-        })
-
-    } catch (err) {
-        res.status(500).json({ msg: "Internal server error!!!" });
-    }
+  try {
+    const order = await Order.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true });
+    if (!order) return res.status(404).json({ msg: "Order not found" });
+    return res.send(order);
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ msg: "Internal server error" });
+  }
 };
 
 export const deleteOne = async (req, res) => {
-    try {
-        Order.findByIdAndDelete(req.params.id).then(order => {
-            res.send("deleted");
-        })
-    } catch (err) {
-        res.status(500).json({ msg: "Internal server error!!!" });
-    }
+  try {
+    const order = await Order.findByIdAndDelete(req.params.id);
+    if (!order) return res.status(404).json({ msg: "Order not found" });
+    return res.send({ msg: "Order deleted" });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ msg: "Internal server error" });
+  }
 };
+
 export const getOne = async (req, res) => {
-    try {
-        Order.findById(req.params.id).then(order => {
-            res.send(order);
-        })
-    }
-    catch (err) {
-        console.log(err);
-    }
+  try {
+    const order = await Order.findById(req.params.id);
+    if (!order) return res.status(404).json({ msg: "Order not found" });
+    return res.send(order);
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ msg: "Internal server error" });
+  }
 };

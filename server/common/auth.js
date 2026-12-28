@@ -6,8 +6,12 @@ import Order from "../models/order.model.js";
 import Cart from "../models/cart.model.js";
 import Comment from "../models/comment.modal.js";
 
+if (process.env.NODE_ENV === "production" && !process.env.AUTH_SECRET) {
+  throw new Error("AUTH_SECRET must be configured in production.");
+}
+
 if (!process.env.AUTH_SECRET) {
-  console.warn("AUTH_SECRET is not set. Using a temporary secret, so sign-ins end when the server restarts.");
+  console.warn("AUTH_SECRET is not set. A temporary development secret is being used; sessions will reset after restart.");
 }
 const SECRET = process.env.AUTH_SECRET || crypto.randomBytes(32).toString("hex");
 const LIFETIME_MS = 7 * 24 * 60 * 60 * 1000;
@@ -20,13 +24,17 @@ export const signToken = (userId) => {
 };
 
 const readToken = (token) => {
-  const [body, signature] = String(token).split(".");
-  if (!body || !signature) return null;
-  const expected = Buffer.from(hmac(body));
-  const actual = Buffer.from(signature);
-  if (expected.length !== actual.length || !crypto.timingSafeEqual(expected, actual)) return null;
-  const data = JSON.parse(Buffer.from(body, "base64url").toString());
-  return data.exp > Date.now() ? data : null;
+  try {
+    const [body, signature] = String(token).split(".");
+    if (!body || !signature) return null;
+    const expected = Buffer.from(hmac(body));
+    const actual = Buffer.from(signature);
+    if (expected.length !== actual.length || !crypto.timingSafeEqual(expected, actual)) return null;
+    const data = JSON.parse(Buffer.from(body, "base64url").toString());
+    return data && typeof data.id === "string" && Number(data.exp) > Date.now() ? data : null;
+  } catch {
+    return null;
+  }
 };
 
 // Wraps async middleware so a failed query returns 500 instead of hanging the request.
@@ -34,8 +42,8 @@ const safe = (fn) => async (req, res, next) => {
   try {
     await fn(req, res, next);
   } catch (err) {
-    console.log(err);
-    res.status(500).json({ msg: "Internal server error!!!" });
+    console.error(err);
+    if (!res.headersSent) res.status(500).json({ msg: "Internal server error" });
   }
 };
 
@@ -69,20 +77,20 @@ export const requireOwnQuery = [
 
 export const prepareSignup = safe(async (req, res, next) => {
   const { username, password, numberPhone, email } = req.body;
-  if (typeof username !== "string" || typeof password !== "string" || !username || !password) {
+  if (typeof username !== "string" || typeof password !== "string" || !username.trim() || !password) {
     return res.status(400).json({ msg: "Username and password are required" });
   }
-  if (await User.exists({ username })) {
+  if (await User.exists({ username: username.trim() })) {
     return res.status(409).json({ msg: "Username already exists" });
   }
-  req.body = { username, password, numberPhone, email };
+  req.body = { username: username.trim(), password, numberPhone, email };
   next();
 });
 
-// Only profile fields can be changed. This blocks setting `admin` or `password`.
+// Only profile fields can be changed. This blocks setting admin or password.
 export const limitProfileFields = (req, res, next) => {
   const allowed = ["email", "numberPhone", "birthDay", "sex", "img"];
-  req.body = Object.fromEntries(Object.entries(req.body).filter(([key]) => allowed.includes(key)));
+  req.body = Object.fromEntries(Object.entries(req.body || {}).filter(([key]) => allowed.includes(key)));
   next();
 };
 
