@@ -1,11 +1,12 @@
 import express from "express";
 import * as product from "../controllers/product.controller.js";
+import { requireAuth, requireAdmin, limitStockUpdate } from "../common/auth.js";
 
 const router = express.Router();
 
 router
   .route("/")
-  .post(product.create)
+  .post(requireAdmin, product.create)
   .get(product.getAll)
 
 router
@@ -18,8 +19,8 @@ router
 
 router
   .route('/:id')
-  .put(product.updateOne)
-  .delete(product.deleteOne)
+  .put(requireAuth, limitStockUpdate, product.updateOne)
+  .delete(requireAdmin, product.deleteOne)
   .get(product.getOne)
 
 

@@ -1,7 +1,6 @@
 import Comment from "../models/comment.modal.js"
 
 export const create = async (req, res) => {
-  console.log(req.body);
   try {
     await Comment.create(req.body).then(comment => {
       res.send(comment);
@@ -13,10 +12,9 @@ export const create = async (req, res) => {
 }
 
 export const getAll = async (req, res) => {
-  console.log(req.body);
   try {
-    await Comment.find({}).populate("user").then(comment => {
-      console.log(comment);
+    // Comments are public, so send only what is shown next to them.
+    await Comment.find({}).populate("user", "username img").then(comment => {
       res.send({ comment });
     });
   }

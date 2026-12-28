@@ -1,7 +1,6 @@
 import Cart from "../models/cart.model.js"
 
 export const create = async (req, res) => {
-  console.log(req.body);
   try {
     await Cart.create(req.body).then(cart => {
       res.send(cart);
@@ -13,10 +12,8 @@ export const create = async (req, res) => {
 }
 
 export const getAll = async (req, res) => {
-  console.log(req.body);
   try {
-    await Cart.find({}).populate("product.idRef").populate("user").then(cart => {
-      console.log(cart);
+    await Cart.find({}).populate("product.idRef").populate("user", "-password").then(cart => {
       res.send({ cart });
     });
   }
@@ -61,10 +58,8 @@ export const getOne = async (req, res) => {
 
 // Fill
 export const searchIdUser = async (req, res) => {
-  console.log(req.query.idUser);
   try {
-    await Cart.findOne({user: req.query.idUser}).populate("product.idRef").populate("user").then(cart => {
-      cart.user.password = "";
+    await Cart.findOne({user: req.query.idUser}).populate("product.idRef").populate("user", "-password").then(cart => {
       res.send({ cart });
     });
   }
