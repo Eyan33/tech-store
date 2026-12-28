@@ -320,7 +320,7 @@ const Product = () => {
                   <Col xl={24}>
                     <section className={clsx(style.dbProduct__upload)}>
                       <Row gutter={[20, 20]} align={'middle'}>
-                        <Col xl={6}>
+                        <Col xs={24} sm={12} lg={8} xl={4}>
                           <div className={clsx(style.formGroup)}>
                             <input
                               type="text"
@@ -331,7 +331,7 @@ const Product = () => {
                             />
                           </div>
                         </Col>
-                        <Col xl={6}>
+                        <Col xs={24} sm={12} lg={8} xl={4}>
                           <div className={clsx(style.formGroup)}>
                             <select name="type" value={productType} onChange={handleChangeFilterType}>
                               <option value=''>Product type</option>
@@ -344,7 +344,7 @@ const Product = () => {
                             </select>
                           </div>
                         </Col>
-                        <Col xl={6}>
+                        <Col xs={24} sm={12} lg={8} xl={4}>
                           <div className={clsx(style.formGroup)}>
                             <select
                               name="price"
@@ -357,7 +357,7 @@ const Product = () => {
                             </select>
                           </div>
                         </Col>
-                        <Col xl={6}>
+                        <Col xs={24} sm={12} lg={8} xl={4}>
                           <div className={clsx(style.formGroup)}>
                             <section className={clsx(style.addProduct)}>
                               <button className={clsx(style.file)}>
@@ -367,7 +367,7 @@ const Product = () => {
                             </section>
                           </div>
                         </Col>
-                        <Col xl={6}>
+                        <Col xs={24} sm={12} lg={8} xl={4}>
                           <div className={clsx(style.formGroup)}>
                             <section className={clsx(style.addProduct)}>
                               <button className={clsx(style.file)}>
@@ -377,7 +377,7 @@ const Product = () => {
                             </section>
                           </div>
                         </Col>
-                        <Col xl={6}>
+                        <Col xs={24} sm={12} lg={8} xl={4}>
                           <div className={clsx(style.formGroup)}>
                             <section className={clsx(style.addProduct)}>
                               <button className={clsx(style.btn, style.btnAdd)} onClick={handleClickAdd}>
@@ -487,7 +487,7 @@ const Product = () => {
               <Drawer
                 // title="Basic Drawer" 
                 placement="right"
-                width={650}
+                width="min(650px, 100vw)"
                 onClose={onClose}
                 closable={false}
                 open={open}

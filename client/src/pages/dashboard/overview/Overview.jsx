@@ -54,7 +54,7 @@ const Overview = () => {
         min = money;
       }
     })
-    return min;
+    return orders.length ? min : 0;
   }
   const totalPriceOrders = () => {
     let total = 0;
@@ -73,25 +73,25 @@ const Overview = () => {
               <h1>Orders</h1>
             </div>
           </Col>
-          <Col xl={8}>
+          <Col xs={24} sm={12} xl={8}>
             <div className={clsx(style.dbOverview__numberOrder__todayOrder)}>
               <BsStack className={clsx(style.icon)} />
               <h1>Highest-value order</h1>
-              <strong>{`${getMaxOrders().toLocaleString()} đ`}</strong>
+              <strong>{`${getMaxOrders().toLocaleString()} KSh`}</strong>
             </div>
           </Col>
-          <Col xl={8}>
+          <Col xs={24} sm={12} xl={8}>
             <div className={clsx(style.dbOverview__numberOrder__monthOrder)}>
               <BsCartCheckFill className={clsx(style.icon)} />
               <h1>Lowest-value order</h1>
-              <strong>{`${getMinOrders().toLocaleString()} đ`}</strong>
+              <strong>{`${getMinOrders().toLocaleString()} KSh`}</strong>
             </div>
           </Col>
-          <Col xl={8}>
+          <Col xs={24} sm={12} xl={8}>
             <div className={clsx(style.dbOverview__numberOrder__totalOrder)}>
               <BsCreditCard2FrontFill className={clsx(style.icon)} />
               <h1>Total order value</h1>
-              <strong>{`${totalPriceOrders().toLocaleString()} đ`}</strong>
+              <strong>{`${totalPriceOrders().toLocaleString()} KSh`}</strong>
             </div>
           </Col>
         </Row>
@@ -103,7 +103,7 @@ const Overview = () => {
               <h1>Order Status</h1>
             </section>
           </Col>
-          <Col xl={6}>
+          <Col xs={24} sm={12} xl={8}>
             <section className={clsx(style.dbOverview__managementOrder__totalOrder)}>
               <div className={clsx(style.dbOverview__managementOrder__totalOrder__head)}>
                 <BsCartCheckFill className={clsx(style.icon)} />
@@ -114,7 +114,7 @@ const Overview = () => {
               </div>
             </section>
           </Col>
-          <Col xl={6}>
+          <Col xs={24} sm={12} xl={8}>
             <section className={clsx(style.dbOverview__managementOrder__orderPending)}>
               <div className={clsx(style.dbOverview__managementOrder__orderPending__head)}>
                 <BiLoaderCircle className={clsx(style.icon)} />
@@ -125,7 +125,7 @@ const Overview = () => {
               </div>
             </section>
           </Col>
-          <Col xl={6}>
+          <Col xs={24} sm={12} xl={8}>
             <section className={clsx(style.dbOverview__managementOrder__orderProcessing)}>
               <div className={clsx(style.dbOverview__managementOrder__orderProcessing__head)}>
                 <FaShippingFast className={clsx(style.icon)} />
@@ -136,7 +136,7 @@ const Overview = () => {
               </div>
             </section>
           </Col>
-          <Col xl={6}>
+          <Col xs={24} sm={12} xl={8}>
             <section className={clsx(style.dbOverview__managementOrder__orderDelivered)}>
               <div className={clsx(style.dbOverview__managementOrder__orderDelivered__head)}>
                 <BsFillCheckCircleFill className={clsx(style.icon)} />
@@ -147,7 +147,7 @@ const Overview = () => {
               </div>
             </section>
           </Col>
-          <Col xl={6}>
+          <Col xs={24} sm={12} xl={8}>
             <section className={clsx(style.dbOverview__managementOrder__orderCancel)}>
               <div className={clsx(style.dbOverview__managementOrder__orderCancel__head)}>
                 <TiDelete className={clsx(style.icon)} />
