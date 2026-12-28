@@ -70,8 +70,8 @@ i18n
     .use(initReactI18next) // passes i18n down to react-i18next
     .init({
         resources,
-        lng: "vi", 
-        fallbackLng: 'vi',
+        lng: "en", 
+        fallbackLng: 'en',
         ns: ['auth', 'lng', 'layout', 'common', 'introduce', 'information', 'btn', 'recruit', 'validate'],
         defaultNs,
         interpolation: {
