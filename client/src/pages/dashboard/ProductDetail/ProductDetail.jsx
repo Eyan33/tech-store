@@ -74,12 +74,12 @@ const ProductDetail = () => {
                         <span>{product?.brand}</span>
                       </li>
                       <li className={clsx(style.price)}><span>{`${Number(product?.price).toLocaleString()}đ`}</span></li>
-                      <li>Số lượng: {product?.quantity}</li>
-                      <li><span>{`Khuyến mãi: ${product?.discount}%`}</span></li>
+                      <li>Quantity: {product?.quantity}</li>
+                      <li><span>{`Discount: ${product?.discount}%`}</span></li>
                       {
-                        product?.publish > 0 ? (<li>Trạng thái: Cho phép giao dịch</li>) : (<li>Trạng thái: Không cho phép giao dịch</li>)
+                        product?.publish > 0 ? (<li>Status: Available for sale</li>) : (<li>Status: Unavailable for sale</li>)
                       }
-                      <li className={clsx(style.infor)}><span>Thông tin chi tiết sản phẩm</span></li>
+                      <li className={clsx(style.infor)}><span>Product Details</span></li>
                       {
                         keyInfor.length > 0 && keyInfor.map((item, index) => {
                           return (
@@ -89,7 +89,7 @@ const ProductDetail = () => {
                       }
                     </ul>
                     <Link to="/dashboard/product">
-                      <button>Trở về</button>
+                      <button>Back</button>
                     </Link>
                   </div>
                 </Col>
