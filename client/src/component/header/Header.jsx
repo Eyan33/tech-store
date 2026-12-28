@@ -384,7 +384,7 @@ localStorage.removeItem("userAuth");
                         </Link>
                         <div>
                             <Select
-                                defaultValue="en"
+                                value={i18n.language}
                                 style={{
                                     marginLeft: 20,
                                 }}
