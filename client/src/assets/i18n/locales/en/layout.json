@@ -2,8 +2,8 @@
     "layout": {
         "main": {
             "home": "Home",
-            "introduce": "Introduce",
-            "discount": "Promotion",
+            "introduce": "About Us",
+            "discount": "Special Offers",
             "recruit": "Recruitment",
             "contact": "Contact",
             "cart": {
@@ -11,9 +11,9 @@
                 "product": "Product"
             },
             "account": {
-                "title": "Account of",
+                "title": "Account",
                 "account_information": "Account information",
-                "manager_order": "Order management ",
+                "manager_order": "Order Management",
                 "notification": "Notification",
                 "feed": "News"
             }
@@ -22,7 +22,7 @@
             "overview": "Overview",
             "product": "Product",
             "category": "Category",
-            "customer": "Client",
+            "customer": "Customers",
             "order": "Order"
         }
     }
