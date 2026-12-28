@@ -1,0 +1,112 @@
+@import "scss/mixin";
+@import "scss/variables";
+
+.dbOverview {
+  width: 100%;
+  color: #e7edf7;
+
+  &__numberOrder {
+    margin: 8px 0 28px;
+    text-align: left;
+    color: #e7edf7;
+
+    &__titleOrder, &__managementOrder__titleOrder {
+      text-align: left;
+      text-transform: none;
+      font-size: 14px;
+      h1 { margin: 0 0 5px; color: #f1f5f9; font-size: 22px; font-weight: 700; letter-spacing: -.4px; }
+    }
+
+    &__todayOrder, &__monthOrder, &__totalOrder {
+      height: 100%;
+      min-height: 150px;
+      padding: 22px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      background: #fff;
+      color: #1e293b;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+      text-align: left;
+      font-size: 12px;
+
+      .icon { color: #426da8; font-size: 22px; }
+      h1 { margin: 20px 0 8px; color: #64748b; font-size: 13px; font-weight: 600; }
+      strong { display: block; color: #172033; font-size: clamp(20px, 2vw, 27px); font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+    }
+    &__todayOrder { border-top: 3px solid #5578bd; }
+    &__monthOrder { border-top: 3px solid #3f83f8; }
+    &__totalOrder { border-top: 3px solid #159b79; }
+  }
+
+  &__managementOrder {
+    margin: 0;
+    color: #e7edf7;
+
+    &__titleOrder {
+      margin: 0 0 4px;
+      text-align: left;
+      text-transform: none;
+      font-size: 14px;
+      h1 { margin: 0; color: #f1f5f9; font-size: 19px; font-weight: 700; }
+    }
+
+    &__totalOrder, &__orderPending, &__orderProcessing, &__orderDelivered, &__orderCancel {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      height: 100%;
+      min-height: 104px;
+      padding: 17px;
+      border: 1px solid #e2e8f0;
+      border-radius: 11px;
+      background: #fff;
+      color: #172033;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+
+      &__head {
+        display: grid;
+        flex: 0 0 42px;
+        width: 42px;
+        height: 42px;
+        padding: 0;
+        place-items: center;
+        border-radius: 10px;
+        .icon { display: block; color: #fff; font-size: 19px; }
+      }
+      &__body {
+        min-width: 0;
+        margin: 0;
+        p { margin: 0 0 5px; color: #64748b; font-size: 12px; }
+        strong { display: block; margin: 0; color: #172033; font-size: 24px; line-height: 1.1; }
+      }
+    }
+    &__totalOrder__head { background: #e17a37; }
+    &__orderPending__head { background: #5578bd; }
+    &__orderProcessing__head { background: #bd5790; }
+    &__orderDelivered__head { background: #159b79; }
+    &__orderCancel__head { background: #d45d5d; }
+  }
+}
+
+@media (max-width: 600px) {
+  .dbOverview {
+    &__numberOrder {
+      margin-bottom: 20px;
+      &__titleOrder h1 { font-size: 19px; }
+      &__todayOrder, &__monthOrder, &__totalOrder {
+        min-height: 125px;
+        padding: 17px;
+        h1 { margin: 12px 0 6px; }
+      }
+    }
+    &__managementOrder {
+      &__titleOrder h1 { font-size: 18px; }
+      &__totalOrder, &__orderPending, &__orderProcessing, &__orderDelivered, &__orderCancel {
+        min-height: 88px;
+        padding: 13px;
+        &__head { flex-basis: 38px; width: 38px; height: 38px; }
+        &__body strong { font-size: 21px; }
+      }
+    }
+  }
+}

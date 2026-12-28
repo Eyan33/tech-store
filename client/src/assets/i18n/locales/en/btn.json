@@ -1,0 +1,22 @@
+{
+    "btn": {
+        "add_cart": "Add to cart",
+        "add_cart_buy_now": "Buy now",
+        "cart": "Cart",
+        "update": "Update",
+        "buy_product_now": "Buy now",
+        "buy_product_now_cart": "Continue Shopping",
+        "buy_product_again": "Buy Again",
+        "send": "Send",
+        "see_detail": "See details",
+        "recruit": "Recruitment",
+        "add_product": "Add product",
+        "add_category": "Add category",
+        "back": "Back",
+        "add": "Add",
+        "delete": "Delete",
+        "pay": "Pay",
+        "back_home": "Back to Home",
+        "sign_out": "Sign out"
+    }
+}

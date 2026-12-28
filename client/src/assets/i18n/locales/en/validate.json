@@ -1,0 +1,79 @@
+{
+    "validate": {
+        "form": {
+            "candidates": {
+                "title": "Candidates fill in the following form",
+                "place": {
+                    "fullname": "Enter the full name",
+                    "gender": {
+                        "title": "Gender",
+                        "male": "nam",
+                        "famale": "Female",
+                        "other": "Other"
+                    },
+                    "birth_date": "Enter the date of birth",
+                    "number_phone": "Enter your phone number",
+                    "address": "Enter the address",
+                    "study_level": {
+                        "title": "Academic level",
+                        "university": "University",
+                        "college": "College",
+                        "high_school": "high schoolg"
+                    },
+                    "facebook_address": "Enter Facebook address",
+                    "experience": "Experience in the application position"
+                }
+            },
+            "contact": {
+                "title": "Contact us",
+                "place": {
+                    "fullname": "Enter your full name",
+                    "number_phone": "Enter your phone number",
+                    "private_email": "Enter personal email",
+                    "content": "Import content"
+                }
+            },
+            "order": {
+                "title": "Information line",
+                "place": {
+                    "recipient's_name": "Enter the recipient's name",
+                    "recipient's_number_phone": "Enter the recipient's phone number",
+                    "address": "Enter specific address (street name, house number...)"
+                }
+            }
+        },
+        "error": {
+            "fullname": {
+                "not_empty": "Full name is required",
+                "at_least_5_character": "Full name must be at least 5 characters"
+            },
+            "birth_date": {
+                "not_empty": "Date of birth is required"
+            },
+            "number_phone": {
+                "not_number_phone": "Phone number is required",
+                "invalid": "Invalid phone number format"
+            },
+            "address": {
+                "not_empty_address": "Address is required"
+            },
+            "experience": {
+                "not_empty_experience": "Experience is required"
+            },
+            "email": {
+                "not_empty_email": "Email is required",
+                "invalid": "Invalid email address"
+            },
+            "content": {
+                "not_empty_content": "Message is required"
+            },
+            "address_detail": {
+                "not_empty_address_detail": "Street address is required"
+            },
+            "recipient's_name": {
+                "not_empty_recipient's_name": "Recipient name is required"
+            }
+        }
+
+    }
+}

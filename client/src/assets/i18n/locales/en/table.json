@@ -1,0 +1,26 @@
+{
+    "table": {
+        "no.": "No.",
+        "product_name": "Product Name",
+        "type": "Type",
+        "branch": "Brand",
+        "price": "Price",
+        "discount": "Discount",
+        "count": "Quantity",
+        "status": "Status",
+        "public": "Published",
+        "edit": "Actions",
+        "image": "Image",
+        "name": "Name",
+        "information": "Information",
+        "number_phone": "Phone number",
+        "email": "Email",
+        "gender": "Gender",
+        "joining_date": "Date Joined",
+        "address": "Address",
+        "date_payment": "Order Date",
+        "cost": "Total",
+        "method": "Payment Method",
+        "detail": "Details"
+    }
+}
