@@ -13,10 +13,10 @@ import { Link } from 'react-router-dom';
 import SelectSpeed from 'component/selectSpeed/SelectSpeed';
 
 const dataNav = [
-    { icon: FaUserAlt, title: 'Thông tin tài khoản', path: '/account', type: 'account' },
-    { icon: BsCartFill, title: 'Quản lý đơn hàng', path: '/account/order', type: 'order' },
-    { icon: BsFillBellFill, title: 'Thông báo', path: '/account/noti', type: 'noti' },
-    { icon: BsNewspaper, title: 'Bảng tin', path: '/account/news', type: 'news' },
+    { icon: FaUserAlt, title: 'Account Information', path: '/account', type: 'account' },
+    { icon: BsCartFill, title: 'Order Management', path: '/account/order', type: 'order' },
+    { icon: BsFillBellFill, title: 'Notifications', path: '/account/noti', type: 'noti' },
+    { icon: BsNewspaper, title: 'News Feed', path: '/account/news', type: 'news' },
 ]
 export const UpdateAccount = createContext();
 const AccountLayout = () => {
@@ -63,7 +63,7 @@ const AccountLayout = () => {
                                                 }
                                             </section>
                                             <section className={clsx(style.infor__body)}>
-                                                <p>Tài khoản của</p>
+                                                <p>Account of</p>
                                                 <h1>{user.username}</h1>
                                             </section>
                                         </section>
