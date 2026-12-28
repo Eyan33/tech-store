@@ -8,7 +8,7 @@ import { useState, useEffect } from 'react';
 import orderApi from 'api/modules/order.api';
 import { Link } from 'react-router-dom';
 import useFetchApi from 'hooks/useFectchApi';
-const status = ['pending-Đang xử lý', 'processing-Đang giao', 'delivered-Đã giao', 'cancel-Hủy đơn hàng'];
+const status = ['pending-Pending', 'processing-In transit', 'delivered-Delivered', 'cancel-Cancelled'];
 
 const Orders = () => {
   let { loading, dataTempOrder } = useFetchApi(orderApi);
@@ -119,7 +119,7 @@ const Orders = () => {
                       <input
                         type="text"
                         name="name"
-                        placeholder='Lọc theo số điện thoại'
+                        placeholder='Filter by phone number'
                         autoComplete='off'
                         value={searchText}
                         onChange={handleSearchText}
@@ -133,11 +133,11 @@ const Orders = () => {
                         value={statusOrder}
                         onChange={handleChangeStatus}
                       >
-                        <option value=''>Lọc theo trạng thái</option>
-                        <option value="pending">Đang xử lý</option>
-                        <option value="processing">Đang giao</option>
-                        <option value="delivered">Đã giao</option>
-                        <option value="cancel">Hủy đơn hàng</option>
+                        <option value=''>Filter by status</option>
+                        <option value="pending">Pending</option>
+                        <option value="processing">In transit</option>
+                        <option value="delivered">Delivered</option>
+                        <option value="cancel">Cancelled</option>
                       </select>
                     </div>
                   </Col>
@@ -149,22 +149,22 @@ const Orders = () => {
                    ?
                    <section className={clsx(style.emptyOrder)}>
                     <img src={images.dashboard.main.order.emptyOrder} alt="" />
-                    <h1>Không có đơn hàng tương ứng</h1>
+                    <h1>No matching orders found</h1>
                    </section>
                    :
                   <table>
                     <thead>
                       <tr>
                         <th>STT</th>
-                        <th>Địa chỉ</th>
-                        <th>Tên</th>
-                        <th>Số điện thoại</th>
-                        <th>Ngày thanh toán</th>
-                        <th>Chi phí</th>
-                        <th>Phương thức</th>
-                        <th>Trạng thái</th>
-                        <th>Hiệu chỉnh</th>
-                        <th>Chi tiết</th>
+                        <th>Address</th>
+                        <th>Name</th>
+                        <th>Phone Number</th>
+                        <th>Order Date</th>
+                        <th>Total</th>
+                        <th>Payment Method</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                        <th>Details</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -190,11 +190,11 @@ const Orders = () => {
                                     value={item.status || editStatus}
                                     onChange={(e) => { handleChangeEditStatus(e, item._id) }}
                                   >
-                                    <option value=''>Trạng thái</option>
-                                    <option value="pending">Đang xử lý</option>
-                                    <option value="processing">Đang giao</option>
-                                    <option value="delivered">Đã giao</option>
-                                    <option value="cancel">Hủy đơn hàng</option>
+                                    <option value=''>Status</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="processing">In transit</option>
+                                    <option value="delivered">Delivered</option>
+                                    <option value="cancel">Cancelled</option>
                                   </select>
                                 </div>
                               </td>
