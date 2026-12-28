@@ -48,7 +48,7 @@ const Contact = () => {
         onSubmit: (values, { resetForm }) => {
             postApi(values);
             resetForm();
-            toastNotification('success', 'Phản hồi của bạn đã được chúng tôi ghi nhận', 1000);
+            toastNotification('success', 'Your feedback has been received.', 1000);
         }
     });
 
