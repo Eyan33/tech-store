@@ -13,6 +13,7 @@ export default mongoose.model(
             birthDay: {type: String},
             sex: {type: String},
             email: {type: String},
+            firebaseUid: { type: String, index: true, sparse: true },
             admin: {type: Boolean, default: false}
         },
         { timestamps: true }

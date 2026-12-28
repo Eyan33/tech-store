@@ -15,6 +15,9 @@ router
   .route("/checkSignin")
   .post(user.signIn)
 router
+  .route("/firebase")
+  .post(user.firebaseSignIn)
+router
   .route('/:id')
   .get(requireSelfOrAdmin, user.getOne)
   .put(requireSelfOrAdmin, limitProfileFields, user.updateOne)

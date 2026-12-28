@@ -7,7 +7,7 @@ import { FaUserAlt, FaLock, FaFacebook, FaGoogle } from 'react-icons/fa';
 
 // React
 import { Link, useNavigate } from "react-router-dom";
-import { useContext, useEffect } from "react";
+import { useContext } from "react";
 
 // Local
 import style from './signin.module.scss';
@@ -71,21 +71,29 @@ const Signin = () => {
         }
     });
 
-    useEffect(() => auth.onAuthStateChanged((user) => {
-        if (user) {
-            localStorage.setItem("userAuth", JSON.stringify(user));
-            updateQuantityCart();
-            navi('/');
-        }
-    }), []);
-
     const handleSocialLogin = async (provider, name) => {
         try {
-            await signInWithPopup(auth, provider);
-            toastNotification('success', `Signed in with ${name} successfully!`, 1000);
-        }
-        catch (err) {
-            console.log(`Error: ${err}`);
+            const credential = await signInWithPopup(auth, provider);
+            const idToken = await credential.user.getIdToken();
+            const response = await userApi.firebaseSignIn(idToken);
+
+            ["admin", "idUser", "userName", "userAuth", "token"].forEach((key) => localStorage.removeItem(key));
+            localStorage.setItem("token", response.token);
+            localStorage.setItem("userName", JSON.stringify(response.username));
+            localStorage.setItem("idUser", JSON.stringify(response._id));
+
+            const isAdmin = response.admin === true;
+            if (isAdmin) {
+                localStorage.setItem("admin", "true");
+            }
+
+            updateQuantityCart();
+            toastNotification("success", `${name} sign-in successful!`, 1200);
+            navi(isAdmin ? "/dashboard" : "/");
+        } catch (err) {
+            const message = err?.msg || err?.message || "Please try again.";
+            toastNotification("error", `Could not sign in with ${name}. ${message}`, 2500);
+            console.error("Social sign-in failed:", message);
         }
     };
 

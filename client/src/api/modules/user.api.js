@@ -7,6 +7,7 @@ const userApi = {
     delete: (id) => publicClient.delete(`user/${id}`),
     getOne: (id) => publicClient.get(`user/${id}`),
     signUp: (params) => publicClient.get('/user/checkSignup', {params}),
+    firebaseSignIn: (idToken) => publicClient.post("/user/firebase", { idToken }),
     signIn: async (data) => {
         const response = await publicClient.post('/user/checkSignin', data);
         // Clear any previous session before storing the new one.

@@ -6,8 +6,8 @@ import Order from "../models/order.model.js";
 import Cart from "../models/cart.model.js";
 import Comment from "../models/comment.modal.js";
 
-if (process.env.NODE_ENV === "production" && !process.env.AUTH_SECRET) {
-  throw new Error("AUTH_SECRET must be configured in production.");
+if (process.env.NODE_ENV === "production" && (!process.env.AUTH_SECRET || process.env.AUTH_SECRET.trim().length < 32)) {
+  throw new Error("AUTH_SECRET must be configured in production with at least 32 characters.");
 }
 
 if (!process.env.AUTH_SECRET) {
