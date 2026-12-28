@@ -1,18 +1,18 @@
 {
     "common": {
-        "search_product": "Enter the product to find...",
-        "stocking": "Stocking",
+        "search_product": "Search for a product...",
+        "stocking": "In stock",
         "out_of_stock": "Out of stock",
         "next_page": "Next page ",
-        "on": "Above",
+        "on": "On",
         "page": "Page",
         "product": "Product",
-        "sale_online": "Hunting Online",
-        "laptop_sale": "Laptop school",
-        "endow": "Incidentally flooded",
-        "sale_clock": "Storm Sale clock",
-        "product_discount": "Products are discounted",
-        "product_portfolio": "Product portfolio",
+        "sale_online": "Online Deals",
+        "laptop_sale": "Laptop Deals",
+        "endow": "Special Offers",
+        "sale_clock": "Flash Sale Countdown",
+        "product_discount": "Discounted Products",
+        "product_portfolio": "Product Categories",
         "cart": "Cart",
         "hello": "Hello"
     }
