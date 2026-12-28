@@ -86,7 +86,7 @@ const Category = () => {
     try {
       await categoryApi.delete(id);
       setTimeout(() => {
-        toastNotification('success', 'Xóa danh mục thành công !', 1000);
+        toastNotification('success', 'Category deleted successfully!', 1000);
       }, 800);
       updateCategory();
     }
@@ -124,7 +124,7 @@ const Category = () => {
                           <input
                             type="text"
                             name="name"
-                            placeholder='Lọc theo tên'
+                            placeholder='Filter by name'
                           />
                         </section>
                       </Col>
@@ -133,7 +133,7 @@ const Category = () => {
                           <input
                             type="text"
                             name="brand"
-                            placeholder='Lọc theo hãng'
+                            placeholder='Filter by brand'
                           />
                         </section>
                       </Col>
@@ -142,7 +142,7 @@ const Category = () => {
                           <section className={clsx(style.addCategory)}>
                             <button className={clsx(style.btn, style.btnAdd)} onClick={handleClickAdd}>
                               <AiFillPlusCircle className={clsx(style.icon)} />
-                              <span>Thêm danh mục</span>
+                              <span>Add Category</span>
                             </button>
                           </section>
                         </div>
@@ -163,12 +163,12 @@ const Category = () => {
                             <thead>
                               <tr>
                                 <th>STT</th>
-                                <th>Hình ảnh</th>
-                                <th>Tên</th>
-                                <th>Hãng</th>
-                                <th>Thông tin</th>
-                                <th>Trạng thái</th>
-                                <th className={clsx(style.edit)}>Hiệu chỉnh</th>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Brand</th>
+                                <th>Information</th>
+                                <th>Status</th>
+                                <th className={clsx(style.edit)}>Actions</th>
                               </tr>
                             </thead>
                             <tbody>
@@ -255,17 +255,17 @@ const Category = () => {
                 </Drawer>
                 <section className="dbCategory__questionDelete">
                   <Modal
-                    title="Xóa danh mục"
+                    title="Delete Category"
                     open={isModalOpen}
                     onOk={handleOk}
                     onCancel={handleCancel}
-                    cancelText="Trở lại"
-                    okText="Xóa"
+                    cancelText="Back"
+                    okText="Delete"
                     centered={true}
                     closeIcon={<RiDeleteBack2Fill />}
                   >
-                    <p>Bạn có thật sự muốn xóa danh mục này ?</p>
-                    <p>Bạn sẽ không thể xem lại danh mục này nữa nếu bạn xóa !</p>
+                    <p>Are you sure you want to delete this category?</p>
+                    <p>This action cannot be undone.</p>
                   </Modal>
                 </section>
               </>

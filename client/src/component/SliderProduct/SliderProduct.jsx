@@ -94,7 +94,7 @@ const SliderProduct = ({ dataBrand, type }) => {
                       <h1>{`${Number(item.price).toLocaleString()} đ`}</h1>
                       {
                         Number(item.quantity) <= 0 &&
-                        <h1 style={{ marginTop: 15 }}>Hết hàng</h1>
+                        <h1 style={{ marginTop: 15 }}>Out of stock</h1>
                       }
                     </section>
                   </Link>

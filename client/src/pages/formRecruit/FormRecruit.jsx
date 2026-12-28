@@ -48,12 +48,12 @@ const FormRecruit = () => {
             exper: '',
         },
         validationSchema: Yup.object({
-            name: Yup.string().required("Họ tên không thể để trống").min(4, "Họ tên ít nhất 5 kí tự"),
-            birthDay: Yup.string().required("Ngày tháng năm sinh không thể để trống"),
-            numberPhone: Yup.string().required("Số điện thoại không được để trống").matches(/((09|03|07|08|05)+([0-9]{8})\b)/g, "Số điện thoại không đúng định dạng"),
-            address: Yup.string().required("Địa chỉ không thể để trống"),
-            linkFb: Yup.string().required("Địa chỉ Facebook không thể để trống"),
-            exper: Yup.string().required("Kinh nghiệm không thể để trống"),
+            name: Yup.string().required("Full name is required").min(4, "Full name must be at least 4 characters"),
+            birthDay: Yup.string().required("Date of birth is required"),
+            numberPhone: Yup.string().required("Phone number is required").matches(/((09|03|07|08|05)+([0-9]{8})\b)/g, "Invalid phone number format"),
+            address: Yup.string().required("Address is required"),
+            linkFb: Yup.string().required("Facebook profile URL is required"),
+            exper: Yup.string().required("Experience is required"),
         }),
         onSubmit: async(values, {resetForm}) => {
             const data = {
@@ -62,7 +62,7 @@ const FormRecruit = () => {
             }
             try {
                 const response = await recruitApi.create(data);
-                toastNotification('success', 'Chúng tôi đã ghi nhận thông tin ứng tuyển của bạn !', 1500);
+                toastNotification('success', 'Your application has been received!', 1500);
                 resetForm();
             }
             catch(err) {
@@ -78,14 +78,14 @@ const FormRecruit = () => {
                     <Row gutter={[{ lg: 0 }, { lg: 0 }]} align={'middle'}>
                         <Col lg={12}>
                             <div className={clsx(style.formRecruit__intro__head)}>
-                                <h1>Hãy là một phần của Hữu Nhân</h1>
+                                <h1>Become Part of Huu Nhan</h1>
                                 <p>Một môi trường không thể tốt hơn để bạn có thể phát triển. Đến với chúng tôi bạn sẽ đến với một môi trường thân thiện làm việc chuyên nghiệp. Đặc biệt hơn nữa là cùng với chúng tôi viết tiếp những hoài bão, sứ mệnh ở phía trước còn đang dang dỡ</p>
                                 <div onClick={handleClick}>
                                     <button className={clsx(style.btnAnimation)}>
                                         <span></span>
                                         <span></span>
                                         <span></span>
-                                        <span>Xem chi tiết</span>
+                                        <span>View Details</span>
                                     </button>
                                 </div>
                             </div>
@@ -101,7 +101,7 @@ const FormRecruit = () => {
                     <Row gutter={[{ sm: 20, xs: 15 }, { sm: 20, xs: 15 }]}>
                         <Col md={24}>
                             <section className={clsx(style.formGroup)}>
-                                <h1>Ứng viên ứng tuyển điền vào Form sau</h1>
+                                <h1>Complete the Application Form</h1>
                             </section>
                         </Col>
                         <Col md={8} xs={24}>
@@ -111,7 +111,7 @@ const FormRecruit = () => {
                                     name="name"
                                     value={formik.values.name}
                                     onChange={formik.handleChange}
-                                    placeholder='Nhập họ và tên (*)'
+                                    placeholder='Enter your full name (*)'
                                 />
                                 {formik.errors.name && <p className={clsx(style.errMsg)}>{formik.errors.name}</p>}
                             </section>
@@ -122,10 +122,10 @@ const FormRecruit = () => {
                                 onChange={(e) => setDataRecruit({...dataRecruit, sex: e.target.value})}
                             >
                                 <select name="sex">
-                                    <option value="">Giới tính</option>
+                                    <option value="">Gender</option>
                                     <option value="nam">Nam</option>
-                                    <option value="nu">Nữ</option>
-                                    <option value="khac">Khác</option>
+                                    <option value="nu">Female</option>
+                                    <option value="khac">Other</option>
                                 </select>
                             </section>
                         </Col>
@@ -134,7 +134,7 @@ const FormRecruit = () => {
                                 <input
                                     type="text"
                                     name="birthDay"
-                                    placeholder='Nhập ngày tháng năm sinh (*)'
+                                    placeholder='Enter your date of birth (*)'
                                     value={formik.values.birthDay}
                                     onChange={formik.handleChange}
                                 />
@@ -146,7 +146,7 @@ const FormRecruit = () => {
                                 <input
                                     type="text"
                                     name="numberPhone"
-                                    placeholder='Nhập số điện thoại (*)'
+                                    placeholder='Enter your phone number (*)'
                                     value={formik.values.numberPhone}
                                     onChange={formik.handleChange}
                                 />
@@ -159,7 +159,7 @@ const FormRecruit = () => {
                                 <input
                                     type="text"
                                     name="address"
-                                    placeholder='Nhập địa chỉ (*)'
+                                    placeholder='Enter your address (*)'
                                     value={formik.values.address}
                                     onChange={formik.handleChange}
                                 />
@@ -172,10 +172,10 @@ const FormRecruit = () => {
                                 onChange={(e) => setDataRecruit({...dataRecruit, level: e.target.value})}
                             >
                                 <select name="level">
-                                    <option value="">Trình độ học vấn</option>
-                                    <option value="Dai hoc">Đại học</option>
-                                    <option value="Cao dang">Cao đẳng</option>
-                                    <option value="Pho thong">Phổ thông</option>
+                                    <option value="">Education Level</option>
+                                    <option value="Dai hoc">University</option>
+                                    <option value="Cao dang">College</option>
+                                    <option value="Pho thong">High School</option>
                                 </select>
                             </section>
                         </Col>
@@ -184,7 +184,7 @@ const FormRecruit = () => {
                                 <input
                                     type="text"
                                     name="linkFb"
-                                    placeholder='Nhập địa chỉ Facebook (*)'
+                                    placeholder='Enter your Facebook profile URL (*)'
                                     value={formik.values.linkFb}
                                     onChange={formik.handleChange}
                                 />
@@ -197,7 +197,7 @@ const FormRecruit = () => {
                                     name="exper"
                                     cols="30"
                                     rows="10"
-                                    placeholder='Kinh nghiệm ở vị trí ứng tuyển (*)'
+                                    placeholder='Describe your experience for this position (*)'
                                     value={formik.values.exper}
                                     onChange={formik.handleChange}
                                 >
@@ -210,7 +210,7 @@ const FormRecruit = () => {
                                 <input
                                     type="submit"
                                     name="submit"
-                                    value="Ứng tuyển"
+                                    value="Submit Application"
                                 />
                             </section>
                         </Col>

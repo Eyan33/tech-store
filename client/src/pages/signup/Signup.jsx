@@ -68,11 +68,11 @@ const Signup = () => {
             passwordAgain: '',
         },
         validationSchema: Yup.object({
-            username: Yup.string().required("Tên tài khoản không được để trống").min(4, "Tên phải ít nhất 5 kí tự"),
-            numberPhone: Yup.string().required("Số điện thoại không được để trống").matches(/((09|03|07|08|05)+([0-9]{8})\b)/g, "Số điện thoại không đúng định dạng"),
-            email: Yup.string().required("Email không thể để trống").matches(/[A-Z0-9._%+-]+@[A-Z0-9-]+.+.[A-Z]{2,4}/igm, "Email không đúng định dạng"),
-            password: Yup.string().required("Mật khẩu không thể để trống").matches(/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/g, "Mật khẩu không đủ mạnh"),
-            passwordAgain: Yup.string().required("Mật khẩu không thể để trống").oneOf([Yup.ref("password"), null], "Mật khẩu nhập lại không khớp"),
+            username: Yup.string().required("Username is required").min(4, "Username must be at least 4 characters"),
+            numberPhone: Yup.string().required("Phone number is required").matches(/((09|03|07|08|05)+([0-9]{8})\b)/g, "Invalid phone number format"),
+            email: Yup.string().required("Email is required").matches(/[A-Z0-9._%+-]+@[A-Z0-9-]+.+.[A-Z]{2,4}/igm, "Invalid email address"),
+            password: Yup.string().required("Password is required").matches(/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/g, "Password must be at least 8 characters and include uppercase, lowercase, number and special character"),
+            passwordAgain: Yup.string().required("Password is required").oneOf([Yup.ref("password"), null], "Passwords do not match"),
         }),
         onSubmit: async (values, { resetForm }) => {
             const valuesLast = {
@@ -85,13 +85,13 @@ const Signup = () => {
                 const response = await userApi.signUp({
                     username: valuesLast.username,
                 });
-                toastNotification('error', 'Đăng kí tài khoản thất bại, tài khoản đã tồn tại !', 1500);
+                toastNotification('error', 'Registration failed. This username already exists.', 1500);
             }
             catch (err) {
                 console.log(err);
                 postApi(valuesLast);
                 resetForm();
-                toastNotification('success', 'Đăng kí tài khoản thành công, trở về để đăng nhập nhé !', 1500);
+                toastNotification('success', 'Registration successful. Please sign in.', 1500);
                 setTimeout(() => {
                     navi('/signin');
                 }, 1500);
@@ -111,7 +111,7 @@ const Signup = () => {
                 <Col xl={9} lg={12} xs={24}>
                     <form action="#" className={clsx(style.signup__formSignup)} onSubmit={formik.handleSubmit}>
                         <section className={clsx(style.formTitle)}>
-                            <h1>Đăng ký</h1>
+                            <h1>Create account</h1>
                         </section>
                         <section className={clsx(style.formGroup, style.formGroupUsername)} >
                             <input
@@ -119,7 +119,7 @@ const Signup = () => {
                                 name="username"
                                 value={formik.values.username}
                                 onChange={formik.handleChange}
-                                placeholder="Tên tài khoản"
+                                placeholder="Username"
                             />
                             <FaUserAlt className={clsx(style.icon)} />
                             {formik.errors.username && (<p className={clsx(style.errorMessage)}>{formik.errors.username}</p>)}
@@ -130,7 +130,7 @@ const Signup = () => {
                                 name="numberPhone"
                                 value={formik.values.numberPhone}
                                 onChange={formik.handleChange}
-                                placeholder="Số điện thoại"
+                                placeholder="Phone number"
                             />
                             <BsFillTelephoneForwardFill className={clsx(style.icon)} />
                             {formik.errors.numberPhone && (<p className={clsx(style.errorMessage)}>{formik.errors.numberPhone}</p>)}
@@ -153,7 +153,7 @@ const Signup = () => {
                                 name="password"
                                 value={formik.values.password}
                                 onChange={formik.handleChange}
-                                placeholder="Mật khẩu"
+                                placeholder="Password"
                             />
                             <FaLock className={clsx(style.icon)} />
                             {formik.errors.password && (<p className={clsx(style.errorMessage)}>{formik.errors.password}</p>)}
@@ -164,7 +164,7 @@ const Signup = () => {
                                 name="passwordAgain"
                                 value={formik.values.passwordAgain}
                                 onChange={formik.handleChange}
-                                placeholder="Nhập lại mật khẩu"
+                                placeholder="Confirm password"
                             />
                             <FiRotateCw className={clsx(style.icon)} />
                             {formik.errors.passwordAgain && (<p className={clsx(style.errorMessage)}>{formik.errors.passwordAgain}</p>)}
@@ -173,14 +173,14 @@ const Signup = () => {
                             <input
                                 type="submit"
                                 name="inputSubmit"
-                                value="Đăng ký"
+                                value="Create account"
                                 className={clsx(style.submit)}
                             />
                         </section>
                         <section className={clsx(style.backSignin)}>
                             <Link to="/signin">
                                 <BiArrowBack className={clsx(style.icon)} />
-                                <span>Quay lại đăng nhập</span>
+                                <span>Back to sign in</span>
                             </Link>
                         </section>
                     </form>

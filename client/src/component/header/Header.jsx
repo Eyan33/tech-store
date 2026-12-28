@@ -214,7 +214,7 @@ if(JSON.parse(localStorage.getItem("userAuth")) !== null) {
             const logout = await signOut(auth);
 localStorage.removeItem("userAuth");
             setUserAuth(null);
-            toastNotification('success', 'Tài khoản của bạn đã được đăng xuất !', 1000);
+            toastNotification('success', 'You have been signed out successfully!', 1000);
         }
         catch (err) {
             console.log(`Error: ${err}`);
@@ -253,7 +253,7 @@ localStorage.removeItem("userAuth");
                                                 ?
                                                 <li className={clsx(style.emptyProduct)}>
                                                     <div className={clsx(style.svg)}></div>
-                                                    <h1>Không có sản phẩm tương ứng !</h1>
+                                                    <h1>No matching products found!</h1>
                                                 </li>
                                                 :
                                                 products.map((item, index) => {
@@ -348,16 +348,16 @@ localStorage.removeItem("userAuth");
                                         </Dropdown>
                                         <section className={clsx(style.logoutQuestion)}>
                                             <Modal
-                                                title="Đăng xuất"
+                                                title="Sign out"
                                                 open={isModalOpen}
                                                 onOk={handleOk}
                                                 onCancel={handleCancel}
-                                                cancelText="Trở lại"
-                                                okText="Đăng xuất"
+                                                cancelText="Back"
+                                                okText="Sign out"
                                                 centered={true}
                                                 closeIcon={<RiDeleteBack2Fill />}
                                             >
-                                                <p>Bạn có thật sự muốn đăng xuất ?</p>
+                                                <p>Are you sure you want to sign out?</p>
                                             </Modal>
                                         </section>
                                     </>
@@ -384,7 +384,7 @@ localStorage.removeItem("userAuth");
                         </Link>
                         <div>
                             <Select
-                                defaultValue="vi"
+                                value={i18n.language}
                                 style={{
                                     marginLeft: 20,
                                 }}

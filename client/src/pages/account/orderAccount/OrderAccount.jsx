@@ -25,7 +25,7 @@ import { AiOutlineRollback } from 'react-icons/ai';
 
 // Variables global
 
-const status = ['pending-Đang xử lý', 'processing-Đang giao', 'delivered-Đã giao', 'cancel-Hủy đơn hàng'];
+const status = ['pending-Pending', 'processing-In transit', 'delivered-Delivered', 'cancel-Cancelled'];
 const OrderAccount = (statusOrder) => {
     const [orders, setOrders] = useState([]);
     const handleStatus = (str) => {
@@ -68,7 +68,7 @@ const OrderAccount = (statusOrder) => {
                         (
                             <>
                                 <section className={clsx(style.orderAccount__head)}>
-                                    <h1>Các sản phẩm bạn đã mua</h1>
+                                    <h1>Your Purchase History</h1>
                                 </section>
                                 <section className={clsx(style.orderAccount__body)}>
                                     {
@@ -81,7 +81,7 @@ const OrderAccount = (statusOrder) => {
                                                     >
                                                         <Col xs={24}>
                                                             <section className={clsx(style.inforOrder__head)}>
-                                                                <h1>{`Ngày mua: ${handleString(item.cart.createdAt)}`}</h1>
+                                                                <h1>{`Purchase Date: ${handleString(item.cart.createdAt)}`}</h1>
                                                             </section>
                                                         </Col>
                                                         {
@@ -90,12 +90,12 @@ const OrderAccount = (statusOrder) => {
                                                                     <Col xl={12} xs={24} key={index}>
                                                                         <section className={clsx(style.inforOrder__body)}>
                                                                             <img src={`data:image/png;base64,${cart.idRef.img}`} alt="" />
-                                                                            <p>{`Tên sản phẩm: ${cart.idRef.name}`}</p>
-                                                                            <p className={clsx(style.price)}>{`Giá sản phẩm: ${handlePercent(Number(cart.idRef.price), Number(cart.idRef.discount)).toLocaleString()} đ`}</p>
-                                                                            <p>{`Số lượng: ${cart.quantity}`}</p>
+                                                                            <p>{`Product: ${cart.idRef.name}`}</p>
+                                                                            <p className={clsx(style.price)}>{`Price: ${handlePercent(Number(cart.idRef.price), Number(cart.idRef.discount)).toLocaleString()} đ`}</p>
+                                                                            <p>{`Quantity: ${cart.quantity}`}</p>
                                                                             <p className={clsx(style.finish)}>{`${convertStatus(item.status)}`}</p>
                                                                             <Link to={`/product/detail/${cart.idRef._id}`}>
-                                                                                Mua lại
+                                                                                Buy Again
                                                                             </Link>
                                                                         </section>
                                                                     </Col>
@@ -115,11 +115,11 @@ const OrderAccount = (statusOrder) => {
                         (
                             <section className={clsx(style.orderAccount__empty)}>
                                 <img src={images.account.emptyOrder} alt="emptyProduct" />
-                                <p>Bạn chưa mua sản phẩm nào !</p>
+                                <p>You have not purchased any products yet!</p>
                                 <Link to="/">
                                     <button>
                                         <AiOutlineRollback className={clsx(style.icon)} />
-                                        <span>Mua hàng ngay</span>
+                                        <span>Shop Now</span>
                                     </button>
                                 </Link>
                             </section>

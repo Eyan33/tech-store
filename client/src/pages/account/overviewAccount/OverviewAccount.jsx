@@ -26,7 +26,7 @@ const OverviewAccount = () => {
             const response = await userApi.update(id, data);
             localStorage.setItem("updateAccount", JSON.stringify(check));
             updateAccountContext();
-            toastNotification('success', "Tài khoản đã được cập nhật thành công !", 1000);
+            toastNotification('success', "Account updated successfully!", 1000);
         }
         catch (err) {
             console.log(err);
@@ -78,12 +78,12 @@ const OverviewAccount = () => {
                     <Row gutter={[{ sm: 20, xs: 15 }, { sm: 20, xs: 15 }]}>
                         <Col xs={24}>
                             <section className={clsx(style.title)}>
-                                <h1>Thông tin tài khoản</h1>
+                                <h1>Account Information</h1>
                             </section>
                         </Col>
                         <Col xs={24}>
                             <section className={clsx(style.formGroup)}>
-                                <label htmlFor="username">Ảnh đại diện</label>
+                                <label htmlFor="username">Profile Picture</label>
                                 <input
                                     type="file"
                                     onChange={handleChange}
@@ -96,7 +96,7 @@ const OverviewAccount = () => {
                         </Col>
                         <Col lg={12} xs={24}>
                             <section className={clsx(style.formGroup)}>
-                                <label htmlFor="username">Họ tên</label>
+                                <label htmlFor="username">Full Name</label>
                                 <input
                                     type="text"
                                     value={user.username || ''}
@@ -106,7 +106,7 @@ const OverviewAccount = () => {
                         </Col>
                         <Col lg={12} xs={24}>
                             <section className={clsx(style.formGroup)}>
-                                <label htmlFor="numberPhone">Số điện thoại</label>
+                                <label htmlFor="numberPhone">Phone Number</label>
                                 <input
                                     type="text"
                                     value={user.numberPhone || ''}
@@ -120,14 +120,14 @@ const OverviewAccount = () => {
                                 <input
                                     type="email"
                                     value={user?.email || ''}
-                                    placeholder="Nhập email cần thay đổi"
+                                    placeholder="Enter the email address to update"
                                     onChange={(e) => setUser({ ...user, email: e.target.value })}
                                 />
                             </section>
                         </Col>
                         <Col xs={12}>
                             <section className={clsx(style.formGroup)}>
-                                <label htmlFor="username">Ngày sinh</label>
+                                <label htmlFor="username">Date of Birth</label>
                                 <input
                                     type="date"
                                     value={user?.birthDay || ''}
@@ -137,16 +137,16 @@ const OverviewAccount = () => {
                         </Col>
                         <Col xs={12}>
                             <section className={clsx(style.formGroup)}>
-                                <label htmlFor="sex">Giới tính</label>
+                                <label htmlFor="sex">Gender</label>
                                 <select
                                     name="sex"
                                     value={user?.sex || ''}
                                     onChange={(e) => setUser({ ...user, sex: e.target.value })}
                                 >
-                                    <option value="">Giới tính</option>
+                                    <option value="">Gender</option>
                                     <option value="nam">Nam</option>
-                                    <option value="nu">Nữ</option>
-                                    <option value="khac">Khác</option>
+                                    <option value="nu">Female</option>
+                                    <option value="khac">Other</option>
                                 </select>
                             </section>
                         </Col>
@@ -154,7 +154,7 @@ const OverviewAccount = () => {
                             <section className={clsx(style.formGroup)}>
                                 <input
                                     type="submit"
-                                    value="Cập nhật"
+                                    value="Save Changes"
                                     onClick={handleSubmit}
                                 />
                             </section>

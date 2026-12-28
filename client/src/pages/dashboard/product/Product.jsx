@@ -268,7 +268,7 @@ const Product = () => {
       await productApi.delete(id);
       getApi();
       setTimeout(() => {
-        toastNotification('success', 'Xóa sản phẩm thành công !', 1000);
+        toastNotification('success', 'Product deleted successfully!', 1000);
       }, 800);
     }
     catch (err) {
@@ -324,7 +324,7 @@ const Product = () => {
                           <div className={clsx(style.formGroup)}>
                             <input
                               type="text"
-                              placeholder='Nhập tên sản phẩm cần tìm'
+                              placeholder='Enter a product name to search'
                               value={searchProduct}
                               onChange={handleSearch}
                               onKeyUp={handleSearchEnter}
@@ -334,13 +334,13 @@ const Product = () => {
                         <Col xl={6}>
                           <div className={clsx(style.formGroup)}>
                             <select name="type" value={productType} onChange={handleChangeFilterType}>
-                              <option value=''>Loại sản phẩm</option>
+                              <option value=''>Product type</option>
                               <option value="laptop">Laptop</option>
-                              <option value="smartphone">Điện thoại</option>
-                              <option value="tablet">Máy tính bảng</option>
-                              <option value="smartwatch">Đồng hồ</option>
-                              <option value="mouse">Chuột</option>
-                              <option value="keyboard">Bàn phím</option>
+                              <option value="smartphone">Smartphone</option>
+                              <option value="tablet">Tablet</option>
+                              <option value="smartwatch">Smartwatch</option>
+                              <option value="mouse">Mouse</option>
+                              <option value="keyboard">Keyboard</option>
                             </select>
                           </div>
                         </Col>
@@ -351,9 +351,9 @@ const Product = () => {
                               value={sortPrice}
                               onChange={handleSortPrice}
                             >
-                              <option value=''>Lọc theo giá</option>
-                              <option value="low">Từ thấp đến cao</option>
-                              <option value="hight">Từ cao đến thấp</option>
+                              <option value=''>Sort by price</option>
+                              <option value="low">Low to high</option>
+                              <option value="hight">High to low</option>
                             </select>
                           </div>
                         </Col>
@@ -382,7 +382,7 @@ const Product = () => {
                             <section className={clsx(style.addProduct)}>
                               <button className={clsx(style.btn, style.btnAdd)} onClick={handleClickAdd}>
                                 <AiFillPlusCircle className={clsx(style.icon)} />
-                                <span>Thêm sản phẩm</span>
+                                <span>Add Product</span>
                               </button>
                             </section>
                           </div>
@@ -403,15 +403,15 @@ const Product = () => {
                               <thead>
                                 <tr>
                                   <th>STT</th>
-                                  <th style={{ textAlign: 'center' }}>Tên sản phẩm</th>
-                                  <th>Loại</th>
-                                  <th>Hãng</th>
-                                  <th>Giá</th>
-                                  <th>Giảm giá</th>
-                                  <th>Số lượng</th>
-                                  <th style={{ textAlign: 'center' }}>Trạng thái</th>
-                                  <th style={{ textAlign: 'center' }}>Công khai</th>
-                                  <th className={clsx(style.edit)}>Hiệu chỉnh</th>
+                                  <th style={{ textAlign: 'center' }}>Product Name</th>
+                                  <th>Type</th>
+                                  <th>Brand</th>
+                                  <th>Price</th>
+                                  <th>Discount</th>
+                                  <th>Quantity</th>
+                                  <th style={{ textAlign: 'center' }}>Status</th>
+                                  <th style={{ textAlign: 'center' }}>Published</th>
+                                  <th className={clsx(style.edit)}>Actions</th>
                                 </tr>
                               </thead>
                               <tbody>
@@ -432,8 +432,8 @@ const Product = () => {
                                         <td>{`${item.discount}%`}</td>
                                         <td>{item.quantity}</td>
                                         {
-                                          item.quantity > 0 ? (<td className={clsx(style.selling)}><span>Còn hàng</span></td>) :
-                                            (<td className={clsx(style.soldOut)}><span>Hết hàng</span></td>)
+                                          item.quantity > 0 ? (<td className={clsx(style.selling)}><span>In stock</span></td>) :
+                                            (<td className={clsx(style.soldOut)}><span>Out of stock</span></td>)
                                         }
                                         {
                                           item.publish > 0 ?
@@ -513,18 +513,18 @@ const Product = () => {
               </Drawer>
               <section className="dbProduct__questionDelete">
                 <Modal
-                  title="Xóa sản phẩm"
+                  title="Delete Product"
                   open={isModalOpen}
                   onOk={handleOk}
                   onCancel={handleCancel}
-                  cancelText="Trở lại"
-                  okText="Xóa"
+                  cancelText="Back"
+                  okText="Delete"
                   centered={true}
                   closeIcon={<RiDeleteBack2Fill />}
 
                 >
-                  <p>Bạn có thật sự muốn xóa sản phẩm này ?</p>
-                  <p>Bạn sẽ không thể xem lại sản phẩm này nữa nếu bạn xóa !</p>
+                  <p>Are you sure you want to delete this product?</p>
+                  <p>This action cannot be undone.</p>
                 </Modal>
               </section>
             </>

@@ -68,7 +68,7 @@ const Customers = () => {
                   <input
                     type="text"
                     name="name"
-                    placeholder='Nhập tên khách hàng để tìm kiếm...'
+                    placeholder='Enter a customer name to search...'
                     autoComplete='off'
                     value={searchText}
                     onChange={handleSearchText}
@@ -80,7 +80,7 @@ const Customers = () => {
                     <section className={clsx(style.customer__customersEmpty)}>
                       <img src={images.dashboard.main.customers.emptyCustomer} alt="empty" />
 
-                      <h1 style={{ color: 'white' }}>Không tìm thấy tên khách hàng tương ứng</h1>
+                      <h1 style={{ color: 'white' }}>No matching customers found</h1>
                     </section>
                     :
                     <section className={clsx(style.customer__list)}>
@@ -88,14 +88,14 @@ const Customers = () => {
                         <thead>
                           <tr>
                             <th>STT</th>
-                            <th>Ảnh</th>
-                            <th>Tên</th>
-                            <th>Số điện thoại</th>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Phone Number</th>
                             <th>Email</th>
-                            <th>Giới tính</th>
-                            <th>Ngày tham gia</th>
-                            <th>Trạng thái</th>
-                            <th>Hiệu chỉnh</th>
+                            <th>Gender</th>
+                            <th>Joined</th>
+                            <th>Status</th>
+                            <th>Actions</th>
                           </tr>
                         </thead>
                         <tbody>

@@ -43,15 +43,15 @@ const Signin = () => {
             password: '',
         },
         validationSchema: Yup.object({
-            username: Yup.string().required("Tên tài khoản không được để trống"),
-            password: Yup.string().required("Mật khẩu không thể để trống"),
+            username: Yup.string().required("Username is required"),
+            password: Yup.string().required("Password is required"),
         }),
         onSubmit: async (values, { resetForm }) => {
             try {
                 const response = await userApi.signIn({ username: values.username, password: values.password });
                 if (response.admin === true) {
                     localStorage.setItem("admin", JSON.stringify(response.admin));
-                    toastNotification('success', 'Đăng nhập vào tài tài khoản quản trị thành công !', 1500);
+                    toastNotification('success', 'Admin sign-in successful!', 1500);
                     setTimeout(() => {
                         resetForm();
                         updateQuantityCart();
@@ -61,7 +61,7 @@ const Signin = () => {
                 else {
                     localStorage.setItem("userName", JSON.stringify(response.username));
                     localStorage.setItem("idUser", JSON.stringify(response._id));
-                    toastNotification('success', 'Đăng nhập thành công trở về trang chủ mua hàng nhé!', 1500);
+                    toastNotification('success', 'Sign-in successful! Welcome back to the store.', 1500);
                     setTimeout(() => {
                         resetForm();
                         updateQuantityCart();
@@ -72,10 +72,10 @@ const Signin = () => {
             }
             catch (err) {
                 if (err === "notUsername") {
-                    toastNotification('error', 'Đăng nhập thất bại sai tên tài khoản hãy thử lại !', 1500);
+                    toastNotification('error', 'Sign-in failed. Incorrect username. Please try again.', 1500);
                 }
                 else {
-                    toastNotification('error', 'Đăng nhập thất bại, sai mật khẩu, hãy thử lại !', 1500);
+                    toastNotification('error', 'Sign-in failed. Incorrect password. Please try again.', 1500);
                 }
                 console.log(err);
             }
@@ -85,7 +85,7 @@ const Signin = () => {
     const handleLoginWithFacebook = async () => {
         try {
             const result = await signInWithPopup(auth, fbProvider);
-            toastNotification('success', 'Đăng nhập với Facebook thành công !', 1000);
+            toastNotification('success', 'Signed in with Facebook successfully!', 1000);
         }
         catch (err) {
             console.log(`Error: ${err}`);
@@ -104,7 +104,7 @@ const Signin = () => {
     const handleLoginWithGoogle = async () => {
         try {
             const result = await signInWithPopup(auth, ggProvider);
-            toastNotification('success', 'Đăng nhập với Google thành công !', 1000);
+            toastNotification('success', 'Signed in with Google successfully!', 1000);
         }
         catch (err) {
             console.log(`Error: ${err}`);
@@ -114,7 +114,7 @@ const Signin = () => {
     const handleLogoutWith = async (type) => {
         try {
             const logout = await signOut(auth);
-            toastNotification('success', 'Tài khoản của bạn đã được đăng xuất !', 1000);
+            toastNotification('success', 'You have been signed out successfully!', 1000);
         }
         catch (err) {
             console.log(`Error: ${err}`);
@@ -132,7 +132,7 @@ const Signin = () => {
                 <Col xl={9} lg={12} xs={24}>
                     <form action="#" className={clsx(style.signin__formSignin)} onSubmit={formik.handleSubmit}>
                         <section className={clsx(style.formTitle)}>
-                            <h1>Đăng nhập</h1>
+                            <h1>Sign in</h1>
                         </section>
                         <section className={clsx(style.formGroup, style.formGroupUsername)} >
                             <input
@@ -140,7 +140,7 @@ const Signin = () => {
                                 name="username"
                                 value={formik.values.username}
                                 onChange={formik.handleChange}
-                                placeholder="Tên tài khoản"
+                                placeholder="Username"
                             />
                             <FaUserAlt className={clsx(style.icon)} />
                             {formik.errors.username && (<p className={clsx(style.errorMessage)}>{formik.errors.username}</p>)}
@@ -151,7 +151,7 @@ const Signin = () => {
                                 name="password"
                                 value={formik.values.password}
                                 onChange={formik.handleChange}
-                                placeholder="Mật khẩu"
+                                placeholder="Password"
                             />
                             <FaLock className={clsx(style.icon)} />
                             {formik.errors.password && (<p className={clsx(style.errorMessage)}>{formik.errors.password}</p>)}
@@ -160,19 +160,19 @@ const Signin = () => {
                             <input
                                 type="submit"
                                 name="inputSubmit"
-                                value="Đăng nhập"
+                                value="Sign in"
                                 className={clsx(style.submit)}
                             />
                         </section>
                         <section className={clsx(style.signup)}>
                             <Link to="/signup">
-                                Bạn chưa có tài khoản ?
+                                Don't have an account?
                             </Link>
-                            <a href="#">Quên mật khẩu ?</a>
+                            <a href="#">Forgot password?</a>
                         </section>
                         <section className={clsx(style.signinWith)}>
                             <div className={clsx(style.signinWith__title)}>
-                                <h1>Hoặc đăng nhập với</h1>
+                                <h1>Or sign in with</h1>
                             </div>
                             <div className={clsx(style.signinWith__wrapper)}>
                                 <div

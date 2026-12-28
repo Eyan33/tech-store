@@ -133,11 +133,11 @@ const ProductApp = () => {
           <Col md={7}>
             <div className={clsx(style.productApp__fillters)}>
               <div className={clsx(style.productApp__fillters__head)}>
-                <h1>Lọc sản phẩm</h1>
+                <h1>Filter Products</h1>
               </div>
               <div className={clsx(style.productApp__fillters__body)}>
                 <section className={clsx(style.price)}>
-                  <h1>Theo giá</h1>
+                  <h1>By Price</h1>
                   <ul>
                     <li>
                       <input
@@ -153,7 +153,7 @@ const ProductApp = () => {
                         }
                         }
                       />
-                      <label htmlFor="range1">Dưới 10 triệu</label>
+                      <label htmlFor="range1">Under 10 million VND</label>
                     </li>
                     <li>
                       <input
@@ -169,7 +169,7 @@ const ProductApp = () => {
                         }
                         }
                       />
-                      <label htmlFor="range2">Từ 10 triệu đến 20 triệu</label>
+                      <label htmlFor="range2">10–20 million VND</label>
                     </li>
                     <li>
                       <input
@@ -185,7 +185,7 @@ const ProductApp = () => {
                         }
                         }
                       />
-                      <label htmlFor="range3">Từ 20 triệu đến 30 triệu</label>
+                      <label htmlFor="range3">20–30 million VND</label>
                     </li>
                     <li>
                       <input
@@ -201,12 +201,12 @@ const ProductApp = () => {
                         }
                         }
                       />
-                      <label htmlFor="range4">Trên 40 triệu</label>
+                      <label htmlFor="range4">Over 40 million VND</label>
                     </li>
                   </ul>
                 </section>
                 <section className={clsx(style.color)}>
-                  <h1>Theo màu sắc</h1>
+                  <h1>By Colour</h1>
                   <ul>
                     <li>
                       <input
@@ -214,7 +214,7 @@ const ProductApp = () => {
                         name="color-range"
                         id="range1"
                       />
-                      <label htmlFor="range1">Màu vàng</label>
+                      <label htmlFor="range1">Gold</label>
                     </li>
                     <li>
                       <input
@@ -222,7 +222,7 @@ const ProductApp = () => {
                         name="color-range"
                         id="range2"
                       />
-                      <label htmlFor="range2">Màu xanh</label>
+                      <label htmlFor="range2">Blue</label>
                     </li>
                     <li>
                       <input
@@ -230,7 +230,7 @@ const ProductApp = () => {
                         name="color-range"
                         id="range3"
                       />
-                      <label htmlFor="range3">Màu đen</label>
+                      <label htmlFor="range3">Black</label>
                     </li>
                     <li>
                       <input
@@ -238,7 +238,7 @@ const ProductApp = () => {
                         name="color-range"
                         id="range4"
                       />
-                      <label htmlFor="range4">Màu xám</label>
+                      <label htmlFor="range4">Grey</label>
                     </li>
                   </ul>
                 </section>
@@ -312,7 +312,7 @@ const ProductApp = () => {
                   </ul>
                 </section>
                 <section className={clsx(style.screen)}>
-                  <h1>Theo kích thước màn hình</h1>
+                  <h1>By Screen Size</h1>
                   <ul>
                     <li>
                       <input
@@ -408,7 +408,7 @@ const ProductApp = () => {
                   :
                   <section className={clsx(style.emptyProduct)}>
                     <img src={images.account.emptyOrder} alt="emptyProduct" />
-                    <h1>Không tìm thấy sản phẩm</h1>
+                    <h1>No products found</h1>
                   </section>
               }
             </div>

@@ -35,7 +35,7 @@ const Comment = () => {
             setTimeout(() => {
                 getAllApiComment();
             }, 1000);
-            toastNotification("success", "Xóa bình luận thành công !", 1000);
+            toastNotification("success", "Comment deleted successfully!", 1000);
         }   
         catch(err) {
             console.log(`Error: ${err}`);
@@ -61,7 +61,7 @@ const Comment = () => {
     const createApiComment = async (payloadComment) => {
         try {
             const repsonse = await commentApi.create(payloadComment);
-            toastNotification('success', "Phản hồi của bạn đã được ghi nhận !", 1000);
+            toastNotification('success', "Your feedback has been submitted!", 1000);
             getAllApiComment();
         }
         catch (err) {
@@ -72,7 +72,7 @@ const Comment = () => {
     const handleSubmitComment = async () => {
         if (idUser) {
             if (comment === '') {
-                toastNotification('error', 'Vui lòng nhập bình luận', 1000);
+                toastNotification('error', 'Please enter a comment', 1000);
             }
             else {
                 const commentTime = new Date().toLocaleString('en-GB', {
@@ -93,7 +93,7 @@ const Comment = () => {
             }
         }
         else {
-            toastNotification('error', 'Hãy đăng nhập để tiếp tục bình luận', 1000);
+            toastNotification('error', 'Please sign in to leave a comment', 1000);
         }
     }
     return (
@@ -101,7 +101,7 @@ const Comment = () => {
             <section className={clsx(style.comment__show)}>
                 {
                     comments.length === 0 ?
-                        <h1 className={clsx(style.comment__show__no_comment)}>Chưa có bình luận về sản phẩm, hãy để lại bình luận của bạn nào !</h1>
+                        <h1 className={clsx(style.comment__show__no_comment)}>There are no reviews for this product yet. Be the first to leave a review!</h1>
                         :
                         <Row gutter={[{ sm: 30, xs: 15 }, { sm: 30, xs: 15 }]} className={clsx(style.row)}>
                             {
@@ -140,8 +140,8 @@ const Comment = () => {
                                                     {
                                                         idUser===comment.user._id ? 
                                                         <>
-                                                            <button>Chỉnh sửa</button>
-                                                            <button onClick={() => {handleDeleteComment(comment._id)}}>Xóa</button>
+                                                            <button>Edit</button>
+                                                            <button onClick={() => {handleDeleteComment(comment._id)}}>Delete</button>
                                                         </> 
                                                         :
                                                         <></>
@@ -158,7 +158,7 @@ const Comment = () => {
             </section>
             <section className={clsx(style.comment__user_cmt)}>
                 <section>
-                    <p>Bạn nghĩ gì ?</p>
+                    <p>What do you think?</p>
                     <AiFillHeart
                         className={clsx(style.icon)}
                         style={tym ? { backgroundColor: '#ffe0e0', color: 'red', border: '1px solid red' } : {}}
@@ -187,7 +187,7 @@ const Comment = () => {
                         </div>
                         <div className={clsx(style.wrap)}>
                             <input
-                                type="text" placeholder="Thêm nhận xét..."
+                                type="text" placeholder="Write a review..."
                                 value={comment}
                                 onChange={event => { setComment(event.target.value) }}
                             />

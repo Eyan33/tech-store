@@ -53,7 +53,7 @@ const CategoryAdd = ({ cateEdit, cateBrand, cateField, setCateBrand, setCateFiel
         try {
             await categoryApi.update(id, values);
             updateCategory();
-            toastNotification('success', 'Cập nhật danh mục thành công !', 1000);
+            toastNotification('success', 'Category updated successfully!', 1000);
             onClose();
         }
         catch (err) {
@@ -64,7 +64,7 @@ const CategoryAdd = ({ cateEdit, cateBrand, cateField, setCateBrand, setCateFiel
         try {
             await categoryApi.create(values);
             updateCategory();
-            toastNotification('success', 'Thêm danh mục thành công !', 1000);
+            toastNotification('success', 'Category added successfully!', 1000);
             onClose();
         }
         catch (err) {
@@ -104,13 +104,13 @@ const CategoryAdd = ({ cateEdit, cateBrand, cateField, setCateBrand, setCateFiel
                     {
                         isEdit ?
                             <>
-                                <h1>Chỉnh sửa danh mục</h1>
-                                <p>Chỉnh sửa danh mục tại đây</p>
+                                <h1>Edit Category</h1>
+                                <p>Edit Category tại đây</p>
                             </>
                             :
                             <>
-                                <h1>Thêm danh mục</h1>
-                                <p>Thêm danh mục tại đây</p>
+                                <h1>Add Category</h1>
+                                <p>Add Category tại đây</p>
                             </>
                     }
 
@@ -124,7 +124,7 @@ const CategoryAdd = ({ cateEdit, cateBrand, cateField, setCateBrand, setCateFiel
                     <Row gutter={[20, 20]}>
                         <Col xl={24}>
                             <section className={clsx(style.formGroup)}>
-                                <label htmlFor="file">Chọn hình ảnh</label>
+                                <label htmlFor="file">Choose Image</label>
                                 <input
                                     type="file"
                                     name="file"
@@ -140,7 +140,7 @@ const CategoryAdd = ({ cateEdit, cateBrand, cateField, setCateBrand, setCateFiel
                         </Col>
                         <Col xl={24}>
                             <section className={clsx(style.formGroup)}>
-                                <label htmlFor="file">Tên danh mục</label>
+                                <label htmlFor="file">Category Name</label>
                                 <input
                                     type="text"
                                     name="name"
@@ -155,11 +155,11 @@ const CategoryAdd = ({ cateEdit, cateBrand, cateField, setCateBrand, setCateFiel
 
                         <Col xl={12}>
                             <section className={clsx(style.formGroup)}>
-                                <label htmlFor="brand">Hãng danh mục</label>
+                                <label htmlFor="brand">Category Brand</label>
                                 <input
                                     type="text"
                                     name="brand"
-                                    placeholder="Nhập hãng danh mục"
+                                    placeholder="Enter category brand"
                                     value={brand}
                                     onChange={(e) => setBrand(e.target.value)}
                                     onKeyUp={(e) => e.keyCode === 13 && setCateBrand(() => [...cateBrand, e.target.value])}
@@ -182,11 +182,11 @@ const CategoryAdd = ({ cateEdit, cateBrand, cateField, setCateBrand, setCateFiel
                         </Col>
                         <Col xl={12}>
                             <section className={clsx(style.formGroup)}>
-                                <label htmlFor="field">Thông tin sản phẩm</label>
+                                <label htmlFor="field">Product Information</label>
                                 <input
                                     type="text"
                                     name="field"
-                                    placeholder="Nhập thông tin danh mục"
+                                    placeholder="Enter category information"
                                     value={field}
                                     onChange={(e) => setField(e.target.value)}
                                     onKeyUp={(e) => e.keyCode === 13 && setCateField(() => [...cateField, e.target.value])}
@@ -210,12 +210,12 @@ const CategoryAdd = ({ cateEdit, cateBrand, cateField, setCateBrand, setCateFiel
             </section>
             <section className={clsx(style.categoryAdd__foot)}>
                 <div className={clsx(style.categoryAdd__foot__cancel)}>
-                    <button onClick={handleClickBack}>Trở lại</button>
+                    <button onClick={handleClickBack}>Back</button>
                 </div>
                 <div className={clsx(style.categoryAdd__foot__add)}>
                     {
-                        isEdit ? <button type="button" onClick={() => submitForm("edit")}>Cập nhật</button> :
-                            <button type="button" onClick={() => submitForm("create")}>Thêm</button>
+                        isEdit ? <button type="button" onClick={() => submitForm("edit")}>Save Changes</button> :
+                            <button type="button" onClick={() => submitForm("create")}>Add</button>
 
                     }
                 </div>

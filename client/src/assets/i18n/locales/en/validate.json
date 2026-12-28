@@ -44,34 +44,34 @@
         },
         "error": {
             "fullname": {
-                "not_empty": "Full name cannot leave empty",
-                "at_least_5_character": "Full name at least 5 characters"
+                "not_empty": "Full name is required",
+                "at_least_5_character": "Full name must be at least 5 characters"
             },
             "birth_date": {
-                "not_empty": "Date of birth cannot leave blank"
+                "not_empty": "Date of birth is required"
             },
             "number_phone": {
-                "not_number_phone": "Phone number can not be left blank",
-                "invalid": "Phone number improperly formatted"
+                "not_number_phone": "Phone number is required",
+                "invalid": "Invalid phone number format"
             },
             "address": {
-                "not_empty_address": "The address cannot be empty"
+                "not_empty_address": "Address is required"
             },
             "experience": {
-                "not_empty_experience": "Experience cannot leave empty"
+                "not_empty_experience": "Experience is required"
             },
             "email": {
-                "not_empty_email": "Email cannot be planted",
-                "invalid": "Email invalidate"
+                "not_empty_email": "Email is required",
+                "invalid": "Invalid email address"
             },
             "content": {
-                "not_empty_content": "Content cannot be planted"
+                "not_empty_content": "Message is required"
             },
             "address_detail": {
-                "not_empty_address_detail": "Specific address cannot leave empty"
+                "not_empty_address_detail": "Street address is required"
             },
             "recipient's_name": {
-                "not_empty_recipient's_name": "The recipient's name cannot be empty"
+                "not_empty_recipient's_name": "Recipient name is required"
             }
         }
 
