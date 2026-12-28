@@ -150,42 +150,42 @@ export const fillDiscount = async (req, res) => {
 }
 
 export const filtersName = async (req, res) => {
-  console.log(req.query.name);
-  const skip = req.query.skip;
-  const limit = req.query.limit;
-  const name = req.query.name.toLowerCase();
-  const page = (skip / limit) + 1;
+  const name = String(req.query.name || "").trim();
+  const skipValue = Number.parseInt(req.query.skip, 10);
+  const limitValue = Number.parseInt(req.query.limit, 10);
+  const skip = Number.isInteger(skipValue) && skipValue >= 0 ? skipValue : 0;
+  const limit = Number.isInteger(limitValue) && limitValue > 0
+    ? Math.min(limitValue, 100)
+    : 15;
+
+  if (!name) {
+    return res.status(400).json({ msg: "A product name is required." });
+  }
 
   try {
-    let product = await Product.find({});
-    const productsName = product.map((item, index) => {
-      const name = item.name.toLowerCase();
-      return [name].join("");
+    const escapedName = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const filter = { name: { $regex: escapedName, $options: "i" } };
+    const [result, totalProduct] = await Promise.all([
+      Product.find(filter).sort({ name: 1 }).skip(skip).limit(limit),
+      Product.countDocuments(filter),
+    ]);
+
+    return res.send({
+      product: result,
+      result,
+      skip,
+      limit,
+      length: totalProduct,
+      page: Math.floor(skip / limit) + 1,
+      totalProduct,
+      totalPages: Math.ceil(totalProduct / limit),
+      name,
     });
-    const result = product.filter((item, index) => {
-      return productsName[index].includes(name);
-    })
-    let totalProduct = result.length;
-    await Product.find({ name: name }).skip(skip).limit(limit).then(product => {
-      setTimeout(() => {
-        res.send({
-          product,
-          skip: Number(skip),
-          limit: Number(limit),
-          length: totalProduct,
-          page: page,
-          totalProduct: totalProduct,
-          totalPages: Math.ceil(totalProduct / limit),
-          name: name,
-          result: result,
-        });
-      }, 300);
-    });
+  } catch (err) {
+    console.error("Product name search failed:", err.message);
+    return res.status(500).json({ msg: "Unable to search products." });
   }
-  catch (err) {
-    res.status(500).json({ msg: "Internal server error!!!" });
-  }
-}
+};
 
 const checkValidParams = (req) => {
   let params = {};
