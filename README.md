@@ -1,32 +1,53 @@
-# <img src="https://cdn-icons-png.flaticon.com/512/1183/1183672.png" width="60" height="60" > Fullstack Technology Store MERN 2023 ! <br>
-## Frontend
-* ReactJs
-    * axios
-    * antd
-    * aos
-    * clsx
-    * formik
-    * yup
-    * prop-types
-    * react-dom
-    * react-icon
-    * react-loader-spinner
-    * react-router-dom
-    * react-toastify
-    * sass
-    * swiper
+# Tech Store — Kenyan Technology E-commerce
 
-## Backend
+Tech Store is a full-stack technology shopping application built with the MERN stack. This project is being adapted for customers in Kenya, with an English-language interface and Kenya-focused store information.
 
-* NodeJs
-    * bcrypt
-    * cors
-    * dotenv
-    * express
-    * nodemon
+## Technology stack
 
-* MongoDB
-    * mongoose
-    * mongoose-slug-generator
+### Frontend
+- React
+- Axios
+- Ant Design
+- Formik and Yup
+- React Router
+- React Toastify
+- Sass
+- Swiper
 
+### Backend
+- Node.js
+- Express
+- bcrypt
+- CORS
+- dotenv
+- Nodemon
 
+### Database
+- MongoDB
+- Mongoose
+
+## Local development
+
+### Backend
+```bash
+cd server
+npm install
+npm start
+```
+
+The backend uses the `MONGODB_URL` and `PORT` environment variables.
+
+### Frontend
+Open another terminal:
+
+```bash
+cd client
+npm install
+npm start
+```
+
+The React development server normally runs at http://localhost:3000.
+
+## Kenya localisation
+
+The storefront branding and customer-facing store information are being localised for Kenya. Product prices, delivery coverage, payment methods and contact details should only be displayed as confirmed by the store operator.

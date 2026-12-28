@@ -1,37 +1,37 @@
 {
     "information": {
-        "name_store": "Huu Nhan Technology Store",
-        "title": "Huu Nhan Trading and Services Joint Stock Company",
-        "slogan": "Leading technology products in Vietnam",
+        "name_store": "Tech Store",
+        "title": "Tech Store — Electronics and Technology",
+        "slogan": "Technology and everyday essentials for customers in Kenya",
         "street": {
-            "title": "View Location Details",
-            "address": "Address: 1010 Street, Phu Hoa Town, Thoai Son District, An Giang Province",
-            "number_phone": "Phone: 0342040063",
-            "time_open": "Opening hours: 8:00 AM–10:00 PM on weekdays"
+            "title": "Store Information",
+            "address": "Location: Kenya — online store",
+            "number_phone": "Contact: Please use the Contact page",
+            "time_open": "Online store: Browse and place orders at any time"
         },
         "payment": {
-            "title": "Payment Methods",
-            "qr_code": "QR Code",
-            "cash": "Cash",
-            "installment": "Installment",
-            "baking": "Bank Transfer" 
+            "title": "Payment Information",
+            "qr_code": "QR Code (if available at checkout)",
+            "cash": "Cash (where available)",
+            "installment": "Installment plans (where available)",
+            "baking": "Bank transfer (where available)"
         },
         "support": {
             "title": "Customer Support",
-            "buy_product": "Buy: 0342040063 ",
-            "support_customer": "Customer Support: 0903972403 ",
-            "feedback": "Complaints: 0342040019",
-            "guarantee": "Warranty: 0342493963"
+            "buy_product": "Sales enquiries: Use the Contact page",
+            "support_customer": "Customer support: Use the Contact page",
+            "feedback": "Feedback: Use the Contact page",
+            "guarantee": "Warranty enquiries: Use the Contact page"
         },
         "branch": {
-            "title": "Shop branches",
-            "ag": "Phu Hoa, An Giang",
-            "kg": "Phuoc Long, Bac Lieu",
-            "dt": "Hong Ngu City - Dong Thap",
-            "vl": "Vinh Long City - Vinh Long",
-            "sg": "Go Vap District, Ho Chi Minh City"
+            "title": "Service Area",
+            "ag": "Kenya — online store",
+            "kg": "Kenya — online store",
+            "dt": "Kenya — online store",
+            "vl": "Kenya — online store",
+            "sg": "Kenya — online store"
         },
         "dcma": "DMCA Protected",
-        "copyright": "2019–2024 Huu Nhan - A Leading Technology Store in Vietnam"
+        "copyright": "© Tech Store. Technology shopping in Kenya."
     }
 }

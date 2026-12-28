@@ -1,96 +1,96 @@
 {
     "introduce": {
         "number": {
-            "title": "Our Numbers",
+            "title": "What We Focus On",
             "content": {
-                "showroom": "63 showrooms across Vietnam ",
-                "buy_product": "90,000 products sold by Huu Nhan ",
-                "customer": "More than 70,000 business customers ",
-                "access": "85 million visits to the Huu Nhan website every year ",
-                "feedback": "95% of customers respond to product satisfaction"
+                "showroom": "A convenient online shopping experience",
+                "buy_product": "Technology products for everyday needs",
+                "customer": "Helpful customer support",
+                "access": "A simple way to explore products online",
+                "feedback": "Customer feedback helps us improve"
             }
         },
         "develop": {
-            "title": "Development process ",
+            "title": "Our Approach",
             "content": {
                 "_2018": {
-                    "title": "Opening the first store"
+                    "title": "Making technology easier to discover"
                 },
                 "_2019": {
-                    "title": "Established a warranty centre"
+                    "title": "Focusing on useful product information"
                 },
                 "_2020": {
-                    "title": "Established Huu Nhan Company"
+                    "title": "Improving the online shopping experience"
                 },
                 "_2021": {
-                    "title": "Expanded our product range across southern Vietnam"
+                    "title": "Adapting the store for customers in Kenya"
                 },
                 "_2022": {
-                    "title": "Optimised our operating and production systems"
+                    "title": "Continuing to improve store operations"
                 },
                 "_2023": {
-                    "title": "Prepared for the next stage of growth"
+                    "title": "Building a more convenient technology store"
                 }
             }
         },
         "mission": {
-            "title": "Mission",
+            "title": "Our Mission",
             "content": {
-                "modern": "Modernization",
-                "digitizing": "Digitizing",
-                "ux": "Customer experience",
-                "steady": "Firm foothold"
+                "modern": "Make technology accessible",
+                "digitizing": "Improve digital shopping",
+                "ux": "Put customers first",
+                "steady": "Build trust through service"
             }
         },
         "achivement": {
-            "title": "Achievement",
+            "title": "Our Commitments",
             "content": {
                 "top_10": {
-                    "title": "Top 10 leading retailers in Vietnam ",
-                    "content": "Huu Nhan Technology Store has always been in the top 10 best retailers in recent years"
+                    "title": "A Kenya-focused store",
+                    "content": "We are tailoring the shopping experience and store information for customers in Kenya."
                 },
                 "high_class": {
-                    "title": "Strategic Partners ",
-                    "content": "We work with trusted, high-quality partners to create long-term value."
+                    "title": "Product Information",
+                    "content": "We aim to make product details clear so customers can make informed choices."
                 },
                 "search": {
-                    "title": "Most Searched ",
-                    "content": "Huu Nhan has built strong brand recognition since its early days."
+                    "title": "Easy Product Discovery",
+                    "content": "Browse technology products through a straightforward online experience."
                 },
                 "product": {
-                    "title": "Quality Products",
-                    "content": "With the reputation of a good product store, it is always a very focused store and the store will produce more quality products."
+                    "title": "Customer Experience",
+                    "content": "We aim to provide a clear, convenient and reliable shopping experience."
                 }
             }
         },
         "organization": {
-            "title": "Organizational structure",
+            "title": "Our Priorities",
             "content": {
-                "legislation": "Legislation",
-                "finance": "Finance",
-                "marketing": "marketing",
+                "legislation": "Responsible operations",
+                "finance": "Transparent pricing",
+                "marketing": "Marketing",
                 "care": "Customer care",
-                "infrastructure": "Infrastructure",
-                "industry": "Industry",
-                "administrative_personnel": "Administrative personnel",
-                "retail_operations": "Retail operating ",
-                "product": "Product",
-                "listen": "Listen",
-                "believe": "Trust",
-                "striving": "Striving"
+                "infrastructure": "Technology",
+                "industry": "Product knowledge",
+                "administrative_personnel": "Administration",
+                "retail_operations": "Retail operations",
+                "product": "Products",
+                "listen": "Listen to customers",
+                "believe": "Earn trust",
+                "striving": "Keep improving"
             }
         },
         "sales": {
-            "title": "Sales policy",
+            "title": "Shopping Information",
             "content": {
-                "product_standards": "Quality-assured products",
-                "commitment": "100% genuine products",
-                "return_within_30_days": "Return within 30 days",
-                "repair_costs": "Computer repairs at a fixed price of 150,000 VND",
-                "clean_laptop": "Computer cleaning",
-                "extremely_preferential_price": "Extremely preferential price",
-                "trouble_shooting": "Answering customer questions",
-                "support": "0% interest instalment plans"
+                "product_standards": "Review product specifications before ordering",
+                "commitment": "Check product condition and warranty information",
+                "return_within_30_days": "Review the applicable return policy before purchase",
+                "repair_costs": "Contact support for repair and service information",
+                "clean_laptop": "Ask about device care and maintenance",
+                "extremely_preferential_price": "Check the product page for current prices",
+                "trouble_shooting": "Contact customer support for assistance",
+                "support": "Ask support about available payment options"
             }
         }
     }
