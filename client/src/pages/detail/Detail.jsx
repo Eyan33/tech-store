@@ -32,14 +32,14 @@ import { QuantityCart } from 'layouts/AppLayout/AppLayout';
 
 // Variables Global
 const dataPolicy = [
-  { icon: AiFillLike, title: 'Sản phẩm đạt chuẩn' },
-  { icon: SiSpringsecurity, title: 'Cam kết chính hãng 100%' },
-  { icon: FiRotateCw, title: 'Đổi trả trong vòng 30 ngày' },
-  { icon: AiFillSetting, title: 'Sửa chữa đồng giá 150.000 đ' },
-  { icon: FaHandSparkles, title: 'Vệ sinh máy tính' },
-  { icon: AiFillDollarCircle, title: 'Giá cực ưu đãi' },
-  { icon: AiFillQuestionCircle, title: 'Giải đáp thắc mắc khách hàng' },
-  { icon: FaHandHoldingUsd, title: 'Hỗ trợ trả góp lãi suât 0%' },
+  { icon: AiFillLike, title: 'Quality-assured products' },
+  { icon: SiSpringsecurity, title: '100% genuine products' },
+  { icon: FiRotateCw, title: '30-day returns' },
+  { icon: AiFillSetting, title: 'Repairs for a fixed fee of 150,000 VND' },
+  { icon: FaHandSparkles, title: 'Computer cleaning' },
+  { icon: AiFillDollarCircle, title: 'Great prices' },
+  { icon: AiFillQuestionCircle, title: 'Customer support' },
+  { icon: FaHandHoldingUsd, title: '0% interest instalment plans' },
 ];
 
 const Detail = () => {
@@ -126,7 +126,7 @@ const Detail = () => {
       try {
         const response = await cartApi.update(idCart, cart);
         getIdUserApi();
-        toastNotification('success', "Sản phẩm đã được thêm vào giỏ hàng !", 1000);
+        toastNotification('success', "Product added to cart!", 1000);
         updateQuantityCart();
       }
       catch (err) {
@@ -137,7 +137,7 @@ const Detail = () => {
   const updateQuantityProduct = async () => {
     product.quantity = Number(product.quantity) - 1;
     if (product.quantity < 0) {
-      toastNotification('error', "Hiện sản phẩm đã bán hết !", 1000);
+      toastNotification('error', "This product is currently out of stock!", 1000);
     }
     else {
       try {
@@ -157,7 +157,7 @@ const Detail = () => {
   const checkLogin = () => {
     const userName = JSON.parse(localStorage.getItem("userName"));
     if (userName === null) {
-      toastNotification('error', "Hãy đăng nhập để tiếp tục mua hàng nhé !", 1000);
+      toastNotification('error', "Please sign in to continue shopping!", 1000);
     }
     else {
       addProductToCart();
@@ -194,10 +194,10 @@ const Detail = () => {
                     <ul>
                       <li style={{ textAlign: 'initial' }}>{product?.name}</li>
                       <li>
-                        <span>Thương hiệu | </span>
+                        <span>Brand | </span>
                         <span style={{ textTransform: 'capitalize' }}>{product?.brand}</span>
                       </li>
-                      <li>Thông số kĩ thuật</li>
+                      <li>Specifications</li>
                       {
                         keysInfor.length > 0 &&
                         keysInfor.map((item, index) => {
@@ -207,8 +207,8 @@ const Detail = () => {
                         })
                       }
                       <li className={clsx(style.discount)}>
-                        <span>{`Còn ${product?.quantity} sản phẩm`}</span>
-                        <span>{`Khuyến mãi ${product?.discount}%`}</span>
+                        <span>{`Available: ${product?.quantity} units`}</span>
+                        <span>{`Discount ${product?.discount}%`}</span>
                       </li>
                       <li>
                         <span>{`${Number(product?.price).toLocaleString()} đ`}</span>
@@ -221,7 +221,7 @@ const Detail = () => {
                           <span></span>
                           <span></span>
                           <span></span>
-                          <span>Thêm vào giỏ hàng</span>
+                          <span>Add to cart</span>
                         </button>
                       </section>
                       <section >
@@ -240,13 +240,13 @@ const Detail = () => {
                     <div className={clsx(style.detail__policy__head)}>
                       <img src={images.footer.logon} alt="img" />
                       <section>
-                        <span>Công ty cổ phần thương mại dịch vụ Hữu Nhân</span>
+                        <span>Huu Nhan Trading and Services Joint Stock Company</span>
                         <img src={images.detail.check} alt="img" />
                       </section>
                     </div>
                     <div className={clsx(style.detail__policy__body)}>
                       <div className={clsx(style.detail__policy__body__title)}>
-                        <h1>Chính sách bán hàng</h1>
+                        <h1>Sales Policy</h1>
                       </div>
                       <div className={clsx(style.detail__policy__body__content)}>
                         <ul>
