@@ -7,11 +7,15 @@ const publicClient = axios.create({
 });
 
 publicClient.interceptors.request.use(async config => {
+  const headers = { "Content-Type": "application/json" };
+  // Signing out removes these keys, so the token is dropped with them.
+  const signedIn = localStorage.getItem("idUser") !== null || localStorage.getItem("admin") === "true";
+  const token = localStorage.getItem("token");
+  if (signedIn && token) headers.Authorization = `Bearer ${token}`;
+  else if (!signedIn) localStorage.removeItem("token");
   return {
     ...config,
-    headers: {
-      "Content-Type": "application/json"
-    }
+    headers
   };
 });
 

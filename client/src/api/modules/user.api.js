@@ -7,7 +7,13 @@ const userApi = {
     delete: (id) => publicClient.delete(`user/${id}`),
     getOne: (id) => publicClient.get(`user/${id}`),
     signUp: (params) => publicClient.get('/user/checkSignup', {params}),
-    signIn: (params) => publicClient.get('/user/checkSignin', {params})
+    signIn: async (data) => {
+        const response = await publicClient.post('/user/checkSignin', data);
+        // Clear any previous session before storing the new one.
+        ['admin', 'idUser', 'userName'].forEach(key => localStorage.removeItem(key));
+        localStorage.setItem('token', response.token);
+        return response;
+    }
 };
 
 export default userApi; 

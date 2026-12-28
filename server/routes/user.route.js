@@ -1,21 +1,22 @@
 import express from "express";
 import * as user from "../controllers/user.controller.js";
+import { requireAdmin, requireSelfOrAdmin, prepareSignup, limitProfileFields } from "../common/auth.js";
 
 const router = express.Router();
 
 router
   .route("/")
-  .post(user.create)
-  .get(user.getAll);
+  .post(prepareSignup, user.create)
+  .get(requireAdmin, user.getAll);
 router 
   .route("/checkSignup")
   .get(user.signUp)
 router 
   .route("/checkSignin")
-  .get(user.signIn)
+  .post(user.signIn)
 router
   .route('/:id')
-  .get(user.getOne)
-  .put(user.updateOne)
+  .get(requireSelfOrAdmin, user.getOne)
+  .put(requireSelfOrAdmin, limitProfileFields, user.updateOne)
 
 export default router;

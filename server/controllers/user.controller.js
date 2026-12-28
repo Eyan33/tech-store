@@ -1,12 +1,11 @@
 import User from "../models/user.model.js"
 import bcrypt, { hash } from "bcrypt";
-import { response } from "express";
+import { signToken } from "../common/auth.js";
 
 export const create = async (req, res) => {
-  console.log(req.body);
-  const salt = await bcrypt.genSalt(10);
-  const hashed = await hash(req.body.password, salt);
   try {
+    const salt = await bcrypt.genSalt(10);
+    const hashed = await hash(req.body.password, salt);
     await User.create({ ...req.body, password: hashed }).then(user => {
       res.send(user._id);
     });
@@ -26,8 +25,6 @@ export const updateOne = async (req, res) => {
   }
 };
 export const getAll = async (req, res) => {
-  console.log(`Yêu cầu client: ${req.body}`);
-  console.log(req.body);
   try {
     await User.find({admin: 'false'}, {password: 0}).then(user => {
       setTimeout(() => {
@@ -42,54 +39,47 @@ export const getAll = async (req, res) => {
 
 export const getOne = async (req, res) => {
   try {
-    User.findById(req.params.id, {password: 0}).then(user => {
-      res.send(user);
-    })
+    const user = await User.findById(req.params.id, {password: 0});
+    res.send(user);
   }
   catch (err) {
-    console.log(err);
+    res.status(500).json({ msg: "Internal server error!!!" });
   }
 };
 
+// Only says whether the username is taken. Never returns the user record.
 export const signUp = async (req, res) => {
-
   try {
-    const user =  await User.findOne({ username: req.query.username });
-    if(!user) {
+    const taken = await User.exists({ username: String(req.query.username) });
+    if (!taken) {
       res.status(404).json(false);
     }
     else {
-      res.send(user);
+      res.json(true);
     }
   }
   catch (err) {
-    console.log(err);
+    res.status(500).json({ msg: "Internal server error!!!" });
   }
 };
 
 export const signIn = async (req, res) => {
-
   try {
-    const user = await User.findOne({ username: req.query.username, });
-    const resultUser = await User.findOne({ username: req.query.username }, { password: 0 });
+    const { username, password } = req.body;
+    const user = await User.findOne({ username: String(username) });
     if (!user) {
-      res.status(404).json("notUsername");
+      return res.status(404).json("notUsername");
     }
-    else {
-      const checkPassword = await bcrypt.compare(
-        req.query.password,
-        user.password
-      );
-      if (!checkPassword) {
-        res.status(404).json("notPassword");
-      }
-      else {
-        res.send(resultUser);
-      }
+    const checkPassword = await bcrypt.compare(String(password), user.password);
+    if (!checkPassword) {
+      return res.status(404).json("notPassword");
     }
-
+    const result = user.toObject();
+    delete result.password;
+    res.send({ ...result, token: signToken(user._id) });
   }
   catch (err) {
     console.log(err);
+    res.status(500).json({ msg: "Internal server error!!!" });
   }
 };
