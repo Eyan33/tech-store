@@ -113,12 +113,12 @@ const Cart = () => {
                 getCartApi();
             }
             else {
-                toastNotification('error', 'Số lượng sản phẩm của bạn đang là 1 không thể giảm được nữa !', 1000);
+                toastNotification('error', 'The cart quantity is already 1 and cannot be reduced further.', 1000);
             }
         }
         else {
             if (product.idRef.quantity <= 0) {
-                toastNotification('success', "Số lượng sản phẩm đã được bạn mua hết, cảm ơn bạn !", 1000);
+                toastNotification('success', "This product is out of stock. Thank you for your interest!", 1000);
             }
             else {
                 quantityCart = Number(product.quantity) + 1;
@@ -136,7 +136,7 @@ const Cart = () => {
         cart.product = product;
         cart.total = totalCart();
         updateCart();
-        toastNotification("success", "Đã xóa sản phẩm ra khỏi giỏ hàng !", 1000);
+        toastNotification("success", "Product removed from your cart!", 1000);
     }
     const handleChangeProvince = (e) => {
         const name = e.target.value;
@@ -203,7 +203,7 @@ const Cart = () => {
         cart.product = [];
         cart.total = "0";
         updateCart();
-        toastNotification("success", "Đơn hàng của bạn đang được thanh toán !", 1500);
+        toastNotification("success", "Your order is being processed!", 1500);
     }
 
     const formik = useFormik({
@@ -213,9 +213,9 @@ const Cart = () => {
             address: '',
         },
         validationSchema: Yup.object({
-            name: Yup.string().required("Tên người nhận không thể để trống"),
-            numberPhone: Yup.string().required("Số điện thoại không được để trống").matches(/((09|03|07|08|05)+([0-9]{8})\b)/g, "Số điện thoại không đúng định dạng"),
-            address: Yup.string().required("Địa chỉ cụ thể không thể để trống"),
+            name: Yup.string().required("Recipient name is required"),
+            numberPhone: Yup.string().required("Phone number is required").matches(/((09|03|07|08|05)+([0-9]{8})\b)/g, "Invalid phone number format"),
+            address: Yup.string().required("Street address is required"),
         }),
         onSubmit: async (values, { resetForm }) => {
             const inforOrder = {
@@ -243,9 +243,9 @@ const Cart = () => {
                             <Row gutter={[{ md: 0, sm: 30, xs: 15 }, { md: 0, sm: 30, xs: 15 }]} align="middle">
                                 <Col md={12} xs={24}>
                                     <section className={clsx(style.login__body)}>
-                                        <h1>Bạn cần đăng nhập để tiếp tục</h1>
+                                        <h1>Please sign in to continue</h1>
                                         <Link to="/signin">
-                                            <button>Đăng nhập</button>
+                                            <button>Sign in</button>
                                         </Link>
                                     </section>
                                 </Col>
@@ -265,7 +265,7 @@ const Cart = () => {
                                     <section className={clsx(style.cart__title)}>
                                         <div>
                                             <ImCart className={clsx(style.icon)} />
-                                            <h1>Giỏ hàng</h1>
+                                            <h1>Shopping Cart</h1>
                                         </div>
                                     </section>
                                 </Col>
@@ -275,9 +275,9 @@ const Cart = () => {
                                         <Col xs={24}>
                                             <section className={clsx(style.cart__cartEmpty)}>
                                                 <div></div>
-                                                <h1>Giỏ hàng chưa có sản phẩm</h1>
+                                                <h1>Your cart is empty</h1>
                                                 <Link to="/">
-                                                    <button>Mua sắm ngay</button>
+                                                    <button>Start shopping</button>
                                                 </Link>
                                             </section>
                                         </Col>
@@ -289,11 +289,11 @@ const Cart = () => {
                                                         <table>
                                                             <thead>
                                                                 <tr>
-                                                                    <th>Hình ảnh</th>
-                                                                    <th>Tên sản phẩm</th>
-                                                                    <th>Giá</th>
-                                                                    <th>Số lượng</th>
-                                                                    <th>Xóa</th>
+                                                                    <th>Image</th>
+                                                                    <th>Product</th>
+                                                                    <th>Price</th>
+                                                                    <th>Quantity</th>
+                                                                    <th>Remove</th>
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
@@ -341,24 +341,24 @@ const Cart = () => {
                                                 <Col xl={8} xs={24}>
                                                     <section className={clsx(style.cart__order)}>
                                                         <form className={clsx(style.formOrder)} onSubmit={formik.handleSubmit}>
-                                                            <h1>Thông tin đơn hàng</h1>
+                                                            <h1>Order Information</h1>
                                                             <section className={clsx(style.formGroup)}>
-                                                                <label htmlFor="name">Tên người nhận</label>
+                                                                <label htmlFor="name">Recipient Name</label>
                                                                 <input
                                                                     type="text"
                                                                     name="name"
-                                                                    placeholder='Nhập tên người nhận'
+                                                                    placeholder='Enter recipient name'
                                                                     value={formik.values.name}
                                                                     onChange={formik.handleChange}
                                                                 />
                                                                 {formik.errors.name && (<p className={clsx(style.errorMessage)}>{formik.errors.name}</p>)}
                                                             </section>
                                                             <section className={clsx(style.formGroup)}>
-                                                                <label htmlFor="phone">Số điện thoại người nhận</label>
+                                                                <label htmlFor="phone">Recipient Phone Number</label>
                                                                 <input
                                                                     type="text"
                                                                     name="numberPhone"
-                                                                    placeholder='Nhập số điện thoại người nhận'
+                                                                    placeholder='Enter recipient phone number'
                                                                     value={formik.values.numberPhone}
                                                                     onChange={formik.handleChange}
                                                                 />
@@ -366,13 +366,13 @@ const Cart = () => {
 
                                                             </section>
                                                             <section className={clsx(style.formGroup)}>
-                                                                <label htmlFor="province">Tỉnh</label>
+                                                                <label htmlFor="province">Province</label>
                                                                 <select
                                                                     name="province"
                                                                     onChange={handleChangeProvince}
 
                                                                 >
-                                                                    <option value="">Tỉnh</option>
+                                                                    <option value="">Province</option>
                                                                     {
                                                                         (apiProvinces.length > 0) && apiProvinces.map((item, index) => {
                                                                             return (<option key={index} value={item.name}>{item.name}</option>)
@@ -381,12 +381,12 @@ const Cart = () => {
                                                                 </select>
                                                             </section>
                                                             <section className={clsx(style.formGroup)}>
-                                                                <label htmlFor="districts">Huyện</label>
+                                                                <label htmlFor="districts">District</label>
                                                                 <select
                                                                     name="districts"
                                                                     onChange={handleChangeDistricts}
                                                                 >
-                                                                    <option value="">Huyện</option>
+                                                                    <option value="">District</option>
                                                                     {
                                                                         (apiDistricts.length > 0) && apiDistricts.map((item, index) => {
                                                                             return (<option key={index} value={item.name}>{item.name}</option>)
@@ -395,12 +395,12 @@ const Cart = () => {
                                                                 </select>
                                                             </section>
                                                             <section className={clsx(style.formGroup)}>
-                                                                <label htmlFor="hometown">Xã</label>
+                                                                <label htmlFor="hometown">Ward</label>
                                                                 <select
                                                                     name="hometown"
                                                                     onChange={handleChangeHometown}
                                                                 >
-                                                                    <option value="">Xã</option>
+                                                                    <option value="">Ward</option>
                                                                     {
                                                                         (apiHometowns.length > 0) && apiHometowns.map((item, index) => {
                                                                             return (<option key={index} value={item.name}>{item.name}</option>)
@@ -409,10 +409,10 @@ const Cart = () => {
                                                                 </select>
                                                             </section>
                                                             <section className={clsx(style.formGroup)}>
-                                                                <label htmlFor="address">Địa chỉ cụ thể</label>
+                                                                <label htmlFor="address">Street Address</label>
                                                                 <input
                                                                     type="text"
-                                                                    placeholder='Nhập địa chỉ cụ thể(Tên đường, sô nhà...)'
+                                                                    placeholder='Enter street address (street name, house number...)'
                                                                     name="address"
                                                                     value={formik.values.address}
                                                                     onChange={formik.handleChange}
@@ -420,7 +420,7 @@ const Cart = () => {
                                                                 {formik.errors.address && (<p className={clsx(style.errorMessage)}>{formik.errors.address}</p>)}
                                                             </section>
                                                             <section className={clsx(style.formGroup)}>
-                                                                <label htmlFor="total">Số tiền cần thanh toán</label>
+                                                                <label htmlFor="total">Amount Due</label>
                                                                 <input
                                                                     type="text"
                                                                     value={`${Number(cart?.total).toLocaleString()} đ` || ''}
@@ -431,7 +431,7 @@ const Cart = () => {
                                                                 <input
                                                                     type="submit"
                                                                     name="inputSubmit"
-                                                                    value="Thanh toán"
+                                                                    value="Place Order"
                                                                     className={clsx(style.submit)}
                                                                 />
                                                             </section>
