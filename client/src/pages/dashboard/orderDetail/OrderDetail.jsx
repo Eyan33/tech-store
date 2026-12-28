@@ -20,7 +20,7 @@ import { FaFileInvoiceDollar } from 'react-icons/fa';
 import { AiOutlineRollback } from 'react-icons/ai';
 
 // Variables global
-const status = ['pending-Đang xử lý', 'processing-Đang giao', 'delivered-Đã giao', 'cancel-Hủy đơn hàng'];
+const status = ['pending-Pending', 'processing-In transit', 'delivered-Delivered', 'cancel-Cancelled'];
 
 const OrderDetail = () => {
     const [orderDetail, setOrderDetail] = useState({});
@@ -60,7 +60,7 @@ const OrderDetail = () => {
                 <section className={clsx(style.orderDetail__title)}>
                     <section>
                         <FaFileInvoiceDollar className={clsx(style.icon)} />
-                        <h1>Hóa đơn chi tiết</h1>
+                        <h1>Order Details</h1>
                     </section>
                 </section>
                 <section className={clsx(style.orderDetail__infor)}>
@@ -71,7 +71,7 @@ const OrderDetail = () => {
                         <Col xl={8}>
                             <section className={clsx(style.orderDetail__infor__date)}>
                                 <div className={clsx(style.orderDetail__infor__date__head)}>
-                                    <h1>Ngày thanh toán</h1>
+                                    <h1>Order Date</h1>
                                 </div>
                                 <div className={clsx(style.orderDetail__infor__date__body)}>
                                     <ul>
@@ -84,15 +84,15 @@ const OrderDetail = () => {
                         <Col xl={8}>
                             <section className={clsx(style.orderDetail__infor__customer)}>
                                 <div className={clsx(style.orderDetail__infor__customer__head)}>
-                                    <h1>Thông tin khách hàng</h1>
+                                    <h1>Customer Information</h1>
                                 </div>
                                 <div className={clsx(style.orderDetail__infor__customer__body)}>
                                     <ul>
                                         <li>
-                                            <span>{`Tên: ${orderDetail.name}`}</span>
+                                            <span>{`Name: ${orderDetail.name}`}</span>
                                         </li>
                                         <li>
-                                            <span>{`Số điện thoại: ${orderDetail.numberPhone}`}</span>
+                                            <span>{`Phone: ${orderDetail.numberPhone}`}</span>
                                         </li>
                                     </ul>
                                 </div>
@@ -101,21 +101,21 @@ const OrderDetail = () => {
                         <Col xl={8}>
                             <section className={clsx(style.orderDetail__infor__address)}>
                                 <div className={clsx(style.orderDetail__infor__address__head)}>
-                                    <h1>Thông tin khách hàng</h1>
+                                    <h1>Customer Information</h1>
                                 </div>
                                 <section className={clsx(style.orderDetail__infor__address__body)}>
                                     <ul>
                                         <li>
-                                            <span>{`Tỉnh: ${orderDetail.province}`}</span>
+                                            <span>{`Province: ${orderDetail.province}`}</span>
                                         </li>
                                         <li>
-                                            <span>{`Huyện: ${orderDetail.districts}`}</span>
+                                            <span>{`District: ${orderDetail.districts}`}</span>
                                         </li>
                                         <li>
-                                            <span>{`Xã: ${orderDetail.hometown}`}</span>
+                                            <span>{`Ward: ${orderDetail.hometown}`}</span>
                                         </li>
                                         <li>
-                                            <span>{`Địa chị cụ thể: ${orderDetail.address}`}</span>
+                                            <span>{`Street Address: ${orderDetail.address}`}</span>
 
                                         </li>
                                     </ul>
@@ -129,11 +129,11 @@ const OrderDetail = () => {
                         <thead>
                             <tr>
                                 <th>STT</th>
-                                <th>Ảnh</th>
-                                <th>Tên</th>
-                                <th>Số lượng</th>
-                                <th>Giảm giá</th>
-                                <th>Giá</th>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Quantity</th>
+                                <th>Discount</th>
+                                <th>Price</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -163,19 +163,19 @@ const OrderDetail = () => {
                     >
                         <Col xl={8}>
                             <div className={clsx(style.orderDetail__important__status)}>
-                                <h1>Trạng thái</h1>
+                                <h1>Status</h1>
                                 <p className={clsx(style.status)}>{`${convertStatus(orderDetail.status)}`}</p>
                             </div>
                         </Col>
                         <Col xl={8}>
                             <div className={clsx(style.orderDetail__important__code)}>
-                                <h1>Phương thức thanh toán</h1>
-                                <p>Nhận hàng thu tiền hộ</p>
+                                <h1>Payment Method</h1>
+                                <p>Cash on Delivery</p>
                             </div>
                         </Col>
                         <Col xl={8}>
                             <div className={clsx(style.orderDetail__important__total)}>
-                                <h1>Tổng chi phí</h1>
+                                <h1>Order Total</h1>
                                 <p className={clsx(style.price)}>{`${Number(orderDetail.total).toLocaleString()}đ`}</p>
                             </div>
                         </Col>
@@ -185,7 +185,7 @@ const OrderDetail = () => {
                     <Link to="/dashboard/orders">
                         <button>
                             <AiOutlineRollback className={clsx(style.icon)} />
-                            <span>Trở lại</span>
+                            <span>Back</span>
                         </button>
                     </Link>
                 </section>
