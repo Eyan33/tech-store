@@ -5,18 +5,18 @@
         "cart": "Cart",
         "update": "Update",
         "buy_product_now": "Buy now",
-        "buy_product_now_cart": "Shopping now",
-        "buy_product_again": "Repurchase",
+        "buy_product_now_cart": "Continue Shopping",
+        "buy_product_again": "Buy Again",
         "send": "Send",
         "see_detail": "See details",
         "recruit": "Recruitment",
         "add_product": "Add product",
         "add_category": "Add category",
-        "back": "Return",
+        "back": "Back",
         "add": "Add",
-        "delete": "delete",
+        "delete": "Delete",
         "pay": "Pay",
-        "back_home": "On the homepage",
+        "back_home": "Back to Home",
         "sign_out": "Sign out"
     }
 }
