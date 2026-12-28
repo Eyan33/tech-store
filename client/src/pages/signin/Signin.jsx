@@ -2,22 +2,14 @@
 import { useFormik } from "formik";
 import * as Yup from 'yup';
 
-// Library
-import clsx from 'clsx';
-
 // Icon
 import { FaUserAlt, FaLock, FaFacebook, FaGoogle } from 'react-icons/fa';
 
-// Antd
-import { Row, Col } from 'antd';
-
 // React
-import { Link } from "react-router-dom";
-import { useNavigate } from "react-router-dom";
-import { useContext } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useContext, useEffect } from "react";
 
 // Local
-import images from "assets/images";
 import style from './signin.module.scss';
 
 // Component
@@ -32,10 +24,10 @@ import { QuantityCart } from "layouts/AppLayout/AppLayout";
 
 // Authentication with google and facebook
 import { auth, fbProvider, ggProvider } from '../../firebase/config';
-import { GoogleAuthProvider, signInWithPopup, signOut } from 'firebase/auth'
+import { signInWithPopup } from 'firebase/auth';
 
 const Signin = () => {
-    let navi = useNavigate();
+    const navi = useNavigate();
     const updateQuantityCart = useContext(QuantityCart);
     const formik = useFormik({
         initialValues: {
@@ -49,153 +41,115 @@ const Signin = () => {
         onSubmit: async (values, { resetForm }) => {
             try {
                 const response = await userApi.signIn({ username: values.username, password: values.password });
-                if (response.admin === true) {
+                const isAdmin = response.admin === true;
+                if (isAdmin) {
                     localStorage.setItem("admin", JSON.stringify(response.admin));
-                    toastNotification('success', 'Admin sign-in successful!', 1500);
-                    setTimeout(() => {
-                        resetForm();
-                        updateQuantityCart();
-                        navi('/dashboard');
-                    }, 1500);
                 }
                 else {
                     localStorage.setItem("userName", JSON.stringify(response.username));
                     localStorage.setItem("idUser", JSON.stringify(response._id));
-                    toastNotification('success', 'Sign-in successful! Welcome back to the store.', 1500);
-                    setTimeout(() => {
-                        resetForm();
-                        updateQuantityCart();
-                        navi('/');
-                    }, 1500);
                 }
-
+                toastNotification('success', isAdmin ? 'Admin sign-in successful!' : 'Sign-in successful! Welcome back to the store.', 1500);
+                setTimeout(() => {
+                    resetForm();
+                    updateQuantityCart();
+                    navi(isAdmin ? '/dashboard' : '/');
+                }, 1500);
             }
             catch (err) {
                 if (err === "notUsername") {
                     toastNotification('error', 'Sign-in failed. Incorrect username. Please try again.', 1500);
                 }
-                else {
+                else if (err === "notPassword") {
                     toastNotification('error', 'Sign-in failed. Incorrect password. Please try again.', 1500);
+                }
+                else {
+                    toastNotification('error', 'Sign-in failed. Please try again.', 1500);
                 }
                 console.log(err);
             }
         }
     });
 
-    const handleLoginWithFacebook = async () => {
-        try {
-            const result = await signInWithPopup(auth, fbProvider);
-            toastNotification('success', 'Signed in with Facebook successfully!', 1000);
-        }
-        catch (err) {
-            console.log(`Error: ${err}`);
-        }
-    }
-
-    auth.onAuthStateChanged((user) => {
-        console.log({ user });
+    useEffect(() => auth.onAuthStateChanged((user) => {
         if (user) {
             localStorage.setItem("userAuth", JSON.stringify(user));
             updateQuantityCart();
             navi('/');
         }
-    })
+    }), []);
 
-    const handleLoginWithGoogle = async () => {
+    const handleSocialLogin = async (provider, name) => {
         try {
-            const result = await signInWithPopup(auth, ggProvider);
-            toastNotification('success', 'Signed in with Google successfully!', 1000);
+            await signInWithPopup(auth, provider);
+            toastNotification('success', `Signed in with ${name} successfully!`, 1000);
         }
         catch (err) {
             console.log(`Error: ${err}`);
         }
-    }
+    };
 
-    const handleLogoutWith = async (type) => {
-        try {
-            const logout = await signOut(auth);
-            toastNotification('success', 'You have been signed out successfully!', 1000);
-        }
-        catch (err) {
-            console.log(`Error: ${err}`);
-        }
-    }
+    const fields = [
+        { name: 'username', label: 'Username', type: 'text', icon: FaUserAlt, autoComplete: 'username' },
+        { name: 'password', label: 'Password', type: 'password', icon: FaLock, autoComplete: 'current-password' },
+    ];
+
     return (
-        <section className={clsx(style.signin)}>
+        <section className={style.signin}>
             <SelectSpeed />
-            <Row gutter={[{ lg: 60, md: 40, xs: 0 }, { lg: 60, md: 40, xs: 0 }]} className={clsx(style.row)}>
-                <Col xl={15} lg={12} xs={0}>
-                    <section className={clsx(style.signin__introduce)}>
-                        <img src={images.signin.login} alt="logo" />
-                    </section>
-                </Col>
-                <Col xl={9} lg={12} xs={24}>
-                    <form action="#" className={clsx(style.signin__formSignin)} onSubmit={formik.handleSubmit}>
-                        <section className={clsx(style.formTitle)}>
-                            <h1>Sign in</h1>
-                        </section>
-                        <section className={clsx(style.formGroup, style.formGroupUsername)} >
-                            <input
-                                type="text"
-                                name="username"
-                                value={formik.values.username}
-                                onChange={formik.handleChange}
-                                placeholder="Username"
-                            />
-                            <FaUserAlt className={clsx(style.icon)} />
-                            {formik.errors.username && (<p className={clsx(style.errorMessage)}>{formik.errors.username}</p>)}
-                        </section>
-                        <section className={clsx(style.formGroup)} >
-                            <input
-                                type="password"
-                                name="password"
-                                value={formik.values.password}
-                                onChange={formik.handleChange}
-                                placeholder="Password"
-                            />
-                            <FaLock className={clsx(style.icon)} />
-                            {formik.errors.password && (<p className={clsx(style.errorMessage)}>{formik.errors.password}</p>)}
-                        </section>
-                        <section className={clsx(style.formGroup)}>
-                            <input
-                                type="submit"
-                                name="inputSubmit"
-                                value="Sign in"
-                                className={clsx(style.submit)}
-                            />
-                        </section>
-                        <section className={clsx(style.signup)}>
-                            <Link to="/signup">
-                                Don't have an account?
-                            </Link>
-                            <a href="#">Forgot password?</a>
-                        </section>
-                        <section className={clsx(style.signinWith)}>
-                            <div className={clsx(style.signinWith__title)}>
-                                <h1>Or sign in with</h1>
-                            </div>
-                            <div className={clsx(style.signinWith__wrapper)}>
-                                <div
-                                    className={clsx(style.facebook)}
-                                    onClick={handleLoginWithFacebook}
-                                >
-                                    <FaFacebook className={clsx(style.icon)} />
-                                    <span>facebook</span>
+            <form className={style.card} onSubmit={formik.handleSubmit} noValidate>
+                <header className={style.head}>
+                    <h1>Sign in</h1>
+                    <p>to your Tech Store account</p>
+                </header>
+
+                <div className={style.body}>
+                    {fields.map(({ name, label, type, icon: Icon, autoComplete }) => {
+                        const error = formik.submitCount > 0 && formik.errors[name];
+                        return (
+                            <div className={style.field} key={name}>
+                                <label htmlFor={name}>{label}</label>
+                                <div className={style.control}>
+                                    <Icon aria-hidden="true" />
+                                    <input
+                                        id={name}
+                                        name={name}
+                                        type={type}
+                                        autoComplete={autoComplete}
+                                        value={formik.values[name]}
+                                        onChange={formik.handleChange}
+                                        aria-invalid={Boolean(error)}
+                                    />
                                 </div>
-                                <div
-                                    className={clsx(style.google)}
-                                    onClick={handleLoginWithGoogle}
-                                >
-                                    <FaGoogle className={clsx(style.icon)} />
-                                    <span>google</span>
-                                </div>
+                                {error && <p className={style.error}>{error}</p>}
                             </div>
-                        </section>
-                    </form>
-                </Col>
-            </Row>
+                        );
+                    })}
+
+                    <button type="submit" className={style.submit} disabled={formik.isSubmitting}>
+                        {formik.isSubmitting ? 'Signing in...' : 'Sign in'}
+                    </button>
+
+                    <p className={style.or}>or</p>
+
+                    <div className={style.social}>
+                        <button type="button" onClick={() => handleSocialLogin(ggProvider, 'Google')}>
+                            <FaGoogle aria-hidden="true" color="#db4437" />
+                            Google
+                        </button>
+                        <button type="button" onClick={() => handleSocialLogin(fbProvider, 'Facebook')}>
+                            <FaFacebook aria-hidden="true" color="#1877f2" />
+                            Facebook
+                        </button>
+                    </div>
+
+                    <p className={style.signup}>
+                        Don’t have an account? <Link to="/signup">Create one</Link>
+                    </p>
+                </div>
+            </form>
         </section>
-    )
-}
+    );
+};
 
 export default Signin;
