@@ -108,7 +108,7 @@ const ProductForm = ({ getApi, onClose, isEdit, setIsEdit, productEdit, setProdu
         try {
             await productApi.create(values);
             getApi();
-            toastNotification('success', 'Thêm sản phẩm thành công !', 1000);
+            toastNotification('success', 'Product added successfully!', 1000);
             onClose();
         }
         catch (err) {
@@ -119,7 +119,7 @@ const ProductForm = ({ getApi, onClose, isEdit, setIsEdit, productEdit, setProdu
         try {
             await productApi.update(id, data);
             getApi();
-            toastNotification('success', 'Chỉnh sửa sản phẩm thành công !', 1000);
+            toastNotification('success', 'Product updated successfully!', 1000);
             onClose();
         }
         catch (err) {
@@ -146,13 +146,13 @@ const ProductForm = ({ getApi, onClose, isEdit, setIsEdit, productEdit, setProdu
                         {
                             !isEdit ?
                                 <>
-                                    <h1>Thêm sản phẩm</h1>
-                                    <p>Thêm sản phẩm tại đây</p>
+                                    <h1>Add Product</h1>
+                                    <p>Add Product tại đây</p>
                                 </>
                                 :
                                 <>
-                                    <h1>Chỉnh sửa sản phẩm</h1>
-                                    <p>Chỉnh sửa sản phẩm tại đây</p>
+                                    <h1>Edit Product</h1>
+                                    <p>Edit Product tại đây</p>
                                 </>
                         }
                     </div>
@@ -165,7 +165,7 @@ const ProductForm = ({ getApi, onClose, isEdit, setIsEdit, productEdit, setProdu
                         <Row gutter={[20, 20]}>
                             <Col xl={24}>
                                 <section className={clsx(style.formGroup)}>
-                                    <label htmlFor="file">Chọn hình ảnh</label>
+                                    <label htmlFor="file">Choose Image</label>
                                     <input
                                         type="file"
                                         name="file"
@@ -182,22 +182,22 @@ const ProductForm = ({ getApi, onClose, isEdit, setIsEdit, productEdit, setProdu
                             </Col>
                             <Col xl={24}>
                                 <section className={clsx(style.formGroup)}>
-                                    <label htmlFor="file">Tên sản phẩm</label>
+                                    <label htmlFor="file">Product Name</label>
                                     <input
                                         type="text"
                                         name="name"
                                         value={productEdit?.name || ''}
                                         onChange={e => setProductEdit(() => ({ ...productEdit, name: e.target.value }))}
-                                        placeholder="Nhập tên sản phẩm"
+                                        placeholder="Enter product name"
                                         autoComplete="off"
                                     />
                                 </section>
                             </Col>
                             <Col xl={12}>
                                 <section className={clsx(style.formGroup)}>
-                                    <label htmlFor="type">Loại sản phẩm</label>
+                                    <label htmlFor="type">Product Type</label>
                                     <select name="type" onChange={handleChange} value={productEdit?.type || ''}>
-                                        <option value="">Loại sản phẩm</option>
+                                        <option value="">Product Type</option>
                                         {
                                             (category.length > 0) && category.map((item, index) => {
                                                 return (<option key={index} value={item.name}>{item.name}</option>)
@@ -208,9 +208,9 @@ const ProductForm = ({ getApi, onClose, isEdit, setIsEdit, productEdit, setProdu
                             </Col>
                             <Col xl={12}>
                                 <section className={clsx(style.formGroup)}>
-                                    <label htmlFor="brand">Hãng sản phẩm</label>
+                                    <label htmlFor="brand">Product Brand</label>
                                     <select name="brand" onChange={handleChangeBrand} value={productEdit?.brand || ''}>
-                                        <option value="" >Hãng sản phẩm</option>
+                                        <option value="" >Product Brand</option>
                                         {
                                             (brandProductEdit?.length > 0) && brandProductEdit.map((item, index) => {
                                                 return (<option key={index} value={item}>{item}</option>)
@@ -222,13 +222,13 @@ const ProductForm = ({ getApi, onClose, isEdit, setIsEdit, productEdit, setProdu
                             </Col>
                             <Col xl={12}>
                                 <section className={clsx(style.formGroup)}>
-                                    <label htmlFor="price">Giá sản phẩm</label>
+                                    <label htmlFor="price">Product Price</label>
                                     <input
                                         type="text"
                                         name="price"
                                         value={productEdit?.price || ''}
                                         onChange={e => setProductEdit(() => ({ ...productEdit, price: e.target.value }))}
-                                        placeholder="Nhập giá sản phẩm"
+                                        placeholder="Enter product price"
                                         autoComplete="off"
                                     />
 
@@ -236,13 +236,13 @@ const ProductForm = ({ getApi, onClose, isEdit, setIsEdit, productEdit, setProdu
                             </Col>
                             <Col xl={12}>
                                 <section className={clsx(style.formGroup)}>
-                                    <label htmlFor="quantity">Số lượng sản phẩm</label>
+                                    <label htmlFor="quantity">Product Quantity</label>
                                     <input
                                         type="text"
                                         name="quantity"
                                         value={productEdit?.quantity || ''}
                                         onChange={e => setProductEdit(() => ({ ...productEdit, quantity: e.target.value }))}
-                                        placeholder="Số lượng sản phẩm"
+                                        placeholder="Product Quantity"
                                         autoComplete="off"
 
                                     />
@@ -250,13 +250,13 @@ const ProductForm = ({ getApi, onClose, isEdit, setIsEdit, productEdit, setProdu
                             </Col>
                             <Col xl={12}>
                                 <section className={clsx(style.formGroup)}>
-                                    <label htmlFor="publish">Công khai</label>
+                                    <label htmlFor="publish">Published</label>
                                     <input
                                         type="text"
                                         name="publish"
                                         value={productEdit?.publish || ''}
                                         onChange={e => setProductEdit(() => ({ ...productEdit, publish: e.target.value }))}
-                                        placeholder="Công khai"
+                                        placeholder="Published"
                                         autoComplete="off"
 
                                     />
@@ -264,13 +264,13 @@ const ProductForm = ({ getApi, onClose, isEdit, setIsEdit, productEdit, setProdu
                             </Col>
                             <Col xl={12}>
                                 <section className={clsx(style.formGroup)}>
-                                    <label htmlFor="discount">Phần trăm giảm giá</label>
+                                    <label htmlFor="discount">Discount Percentage</label>
                                     <input
                                         type="text"
                                         name="discount"
                                         value={productEdit?.discount || ''}
                                         onChange={e => setProductEdit(() => ({ ...productEdit, discount: e.target.value }))}
-                                        placeholder="Số phần trăm giảm giá"
+                                        placeholder="Enter discount percentage"
                                         autoComplete="off"
 
                                     />
@@ -302,12 +302,12 @@ const ProductForm = ({ getApi, onClose, isEdit, setIsEdit, productEdit, setProdu
                 </section>
                 <section className={clsx(style.productAdd__foot)}>
                     <div className={clsx(style.productAdd__foot__cancel)}>
-                        <button onClick={handleClickBack}>Trở lại</button>
+                        <button onClick={handleClickBack}>Back</button>
                     </div>
                     <div className={clsx(style.productAdd__foot__add)}>
                         {
-                            !isEdit ? <button type="button" onClick={() => submitForm("create")}>Thêm</button> :
-                                <button type="button" onClick={() => submitForm("update")}>Cập nhật</button>
+                            !isEdit ? <button type="button" onClick={() => submitForm("create")}>Add</button> :
+                                <button type="button" onClick={() => submitForm("update")}>Save Changes</button>
                         }
 
                     </div>
