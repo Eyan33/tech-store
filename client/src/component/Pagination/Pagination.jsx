@@ -28,7 +28,7 @@ const Pagination = ({ pagination, onPageChange, checkShow }) => {
                       style={{ display: `${(checkShow === 1) ? 'none' : 'block'}` }}
                     >
                       <span>
-                        Trang kế tiếp
+                        Next Page
                       </span>
                       <AiOutlineArrowRight className={clsx(style.icon)} />
                     </button>
@@ -50,7 +50,7 @@ const Pagination = ({ pagination, onPageChange, checkShow }) => {
                             </button><button
                               onClick={() => handlePageChange(pagination.page + 1, 'next')}
                             >
-                              <span>Trang kế tiếp</span>
+                              <span>Next Page</span>
                               <AiOutlineArrowRight className={clsx(style.icon)} />
                             </button>
                           </>
@@ -59,7 +59,7 @@ const Pagination = ({ pagination, onPageChange, checkShow }) => {
                 }
               </section>
               <section className={clsx(style.pagination__body)}>
-                <p>{`${pagination.page} trên ${pagination.totalPages} trang - ${pagination.length} sản phẩm`}</p>
+                <p>{`${pagination.page} trên ${pagination.totalPages} pages - ${pagination.length} products`}</p>
               </section>
             </main>
           )
