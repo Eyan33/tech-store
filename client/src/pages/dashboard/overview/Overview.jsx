@@ -70,27 +70,27 @@ const Overview = () => {
         <Row gutter={[20,20]}>
           <Col xl={24}>
             <div className={clsx(style.dbOverview__numberOrder__titleOrder)}>
-              <h1>Đơn đặt hàng</h1>
+              <h1>Orders</h1>
             </div>
           </Col>
           <Col xl={8}>
             <div className={clsx(style.dbOverview__numberOrder__todayOrder)}>
               <BsStack className={clsx(style.icon)} />
-              <h1>Đơn hàng giá trị nhất</h1>
+              <h1>Highest-value order</h1>
               <strong>{`${getMaxOrders().toLocaleString()} đ`}</strong>
             </div>
           </Col>
           <Col xl={8}>
             <div className={clsx(style.dbOverview__numberOrder__monthOrder)}>
               <BsCartCheckFill className={clsx(style.icon)} />
-              <h1>Đơn hàng thấp nhất</h1>
+              <h1>Lowest-value order</h1>
               <strong>{`${getMinOrders().toLocaleString()} đ`}</strong>
             </div>
           </Col>
           <Col xl={8}>
             <div className={clsx(style.dbOverview__numberOrder__totalOrder)}>
               <BsCreditCard2FrontFill className={clsx(style.icon)} />
-              <h1>Tổng đơn hàng</h1>
+              <h1>Total order value</h1>
               <strong>{`${totalPriceOrders().toLocaleString()} đ`}</strong>
             </div>
           </Col>
@@ -100,7 +100,7 @@ const Overview = () => {
         <Row gutter={[20,20]}>
           <Col xl={24}>
             <section className={clsx(style.dbOverview__managementOrder__titleOrder)}>
-              <h1>Trạng thái đơn hàng</h1>
+              <h1>Order Status</h1>
             </section>
           </Col>
           <Col xl={6}>
@@ -109,7 +109,7 @@ const Overview = () => {
                 <BsCartCheckFill className={clsx(style.icon)} />
               </div>
               <div className={clsx(style.dbOverview__managementOrder__totalOrder__body)}>
-                <p>Số lượng</p>
+                <p>Quantity</p>
                 <strong>{orders.length}</strong>
               </div>
             </section>
@@ -120,7 +120,7 @@ const Overview = () => {
                 <BiLoaderCircle className={clsx(style.icon)} />
               </div>
               <div className={clsx(style.dbOverview__managementOrder__orderPending__body)}>
-                <p>Đang xử lý</p>
+                <p>Pending</p>
                 <strong>{getCountStatus('pending')}</strong>
               </div>
             </section>
@@ -131,7 +131,7 @@ const Overview = () => {
                 <FaShippingFast className={clsx(style.icon)} />
               </div>
               <div className={clsx(style.dbOverview__managementOrder__orderProcessing__body)}>
-                <p>Đang giao</p>
+                <p>In transit</p>
                 <strong>{getCountStatus('processing')}</strong>
               </div>
             </section>
@@ -142,7 +142,7 @@ const Overview = () => {
                 <BsFillCheckCircleFill className={clsx(style.icon)} />
               </div>
               <div className={clsx(style.dbOverview__managementOrder__orderDelivered__body)}>
-                <p>Đã giao</p>
+                <p>Delivered</p>
                 <strong>{getCountStatus('delivered')}</strong>
               </div>
             </section>
@@ -153,7 +153,7 @@ const Overview = () => {
                 <TiDelete className={clsx(style.icon)} />
               </div>
               <div className={clsx(style.dbOverview__managementOrder__orderCancel__body)}>
-                <p>Hủy đơn hàng</p>
+                <p>Cancelled</p>
                 <strong>{getCountStatus('cancel')}</strong>
               </div>
             </section>
