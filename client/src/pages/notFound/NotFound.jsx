@@ -13,7 +13,7 @@ const NotFound = () => {
                 <Link to="/">
                     <button>
                         <BiArrowBack className={clsx(style.icon)}/>
-                        <span>Về trang chủ</span>
+                        <span>Back to Home</span>
                     </button>
                 </Link>
             </section>
